@@ -1,0 +1,56 @@
+{
+  "day": "Day 22",
+  "date": "2026-11-29",
+  "theme": "겨울철 안면마비(구안와사) — 벨마비 vs 뇌경색, 72시간 치료창",
+  "category": ["의학·건강", "임상·전문가 칼럼"],
+  "author": "겅태(의학과 경제학에 관심많은)",
+  "posts": {
+    "public": {
+      "title": "아침에 입이 돌아갔을 때, 이마 주름 한 번으로 뇌졸중과 구안와사를 가릅니다",
+      "logNo": "224496592917",
+      "url": "https://blog.naver.com/kst104/224496592917",
+      "mobile": "https://m.blog.naver.com/kst104/224496592917",
+      "category": "의학·건강",
+      "tags": ["구안와사", "안면마비", "벨마비", "뇌졸중", "골든타임"],
+      "images": 3,
+      "published_at": "2026-11-29T08:14:48+09:00"
+    },
+    "clinical": {
+      "title": "급성 말초성 안면마비의 감별과 치료: 중추성 병변 배제, 벨마비의 72시간 치료창, 람세이-헌트 증후군",
+      "logNo": "224496595684",
+      "url": "https://blog.naver.com/kst104/224496595684",
+      "mobile": "https://m.blog.naver.com/kst104/224496595684",
+      "category": "임상·전문가 칼럼",
+      "tags": ["안면마비", "벨마비", "람세이헌트", "뇌졸중감별", "스테로이드"],
+      "images": 2,
+      "published_at": "2026-11-29T08:19:23+09:00"
+    }
+  },
+  "affiliate": {
+    "product": "이니스프리 그린티 씨드 히알루론산 보습 속건조 수분크림 80ml",
+    "price": "24,700원 (정가 38,000원)",
+    "link": "https://naver.me/5nhmDgab",
+    "creator_shop": "https://cshop.naver.com/geongtae_shop",
+    "disclosure": "네이버 쇼핑 커넥트 수수료 고지 포함"
+  },
+  "sources": [
+    "Tintinalli's Emergency Medicine 9e, Acute Peripheral Neurologic Disorders (Bell palsy·Ramsay Hunt)",
+    "kst104/wikiwi wiki/medical/emergency/facial-nerve-palsy.md (신규, 커밋 28d7a55)",
+    "AAO-HNSF Clinical Practice Guideline: Bell's Palsy (2013)",
+    "AAN evidence-based guideline update: steroids and antivirals for Bell palsy (2012)",
+    "CMAJ Bell palsy guideline (2014) / Patel et al. CMAJ 2022",
+    "AFP Bell palsy rapid evidence review (2023)",
+    "Fahimi, Navi, Kamel. Potential misdiagnosis of Bell's palsy in the ED (2013)",
+    "Monsanto et al. Ramsay Hunt treatment and prognosis review (2016) / Montague & Morton CMAJ 2017",
+    "Merck Manual Professional: Herpes Zoster Oticus (2025)",
+    "질병관리청 국가건강정보포털 얼굴마비·얼굴마비(말초성 마비)·뇌졸중 (2026.7.24 갱신)",
+    "대한뇌졸중학회 골든타임 자료(2023·2025)",
+    "Narita, Hoshide, Kario. Seasonal variation in blood pressure. Hypertens Res 2021"
+  ],
+  "verification": {
+    "screenshots": "work/naver-1129/screenshots/",
+    "rss": "신규 2건만 확인(중복 없음), 카테고리 의학·건강/임상·전문가 칼럼",
+    "public_visibility": "두 편 모두 전체공개"
+  },
+  "stock_track": "올.주.선.이 11/29(일) 휴장 — 직전 거래일(11/27) 시황·수급 2편(224494731152, 224494742777) 기발행 완료로 신규 없음"
+}
