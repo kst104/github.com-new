@@ -27,6 +27,16 @@
 - 노션 콘텐츠 보드 Day 24 행(`41ccac32-3750-8145-853b-f7e95495535b`): 상태 `발행완료`, 허브ID `2026-12-01-01`, GitHub 링크, 발행 URL, 수정일 2026-12-01.
 - 위키 `kst104/wikiwi`: `wiki/medical/emergency/febrile-seizure-pediatric-fever.md` 신규.
 
+## 쇼츠 (2026-12-01)
+
+- 제목: 아이 첫 경련엔 5분 기다리지 말고 119 | 소아 고열·열성경련 대처법
+- 공개 URL: https://youtube.com/shorts/jBs8WextnCc (영상 ID `jBs8WextnCc`, 52.15초, 1080×1920 24fps)
+- 전체공개 · 아동용 아님 · 한/영/일 제목·설명·수동 자막 3종 게시
+- 첫 댓글: 칼럼 `224499175877` + 블로그 링크, `@promokorea님이 고정함` 확인
+- 제작: `generate_day24_shorts.py`(10비트, 가온·닥터 온·보람 / Typecast ssfm-v31), 자막 `make_day24_srt.py` → `work/day24_{ko,en,ja}.srt`
+- 검증 스크린샷: `downloads/2026-12-01-day24-studio-공개상태.png`, `downloads/2026-12-01-day24-공개-고정댓글.png`
+- 슬랙: `#reels` 스레드 `1795757186.521619` → ts `1796080965.579039`, `#pickle-geongtae` 스레드 `1795551313.480359` → ts `1796080965.909559`
+
 ## 다음 회차 참고
 
 - 빌드 스크립트를 복사할 때 `DAY = ROOT / "content" / "<날짜>"` 줄은 `content/<날짜>` 문자열 치환으로 바뀌지 않는다. 반드시 별도로 바꿔야 하며, 놓치면 이전 날짜 폴더의 publish HTML을 덮어쓴다(이번에 Day 23 HTML을 덮어썼다가 git에서 복원).
