@@ -48,3 +48,15 @@
 ## 참고
 - 네이버 에디터 붙여넣기에서 GitHub raw 이미지가 이번에는 정상 로드되어, Day 22와 달리 이미지 수동 업로드 없이 6장이 그대로 들어갔다(Day 22는 build 스크립트의 이미지 경로가 11-28 폴더를 가리켜 404였음). 이번 빌더는 `content/2026-11-30-01/images_v2/` 경로를 사용했다.
 - 쇼츠(3종) 제작은 오르카릴스 담당, 업로드는 겅태가 09:00까지 마감하는 타임라인.
+
+## 유튜브 쇼츠 (잘.의.정.바 · 겅태 업로드, 2026-11-30 09:29 KST)
+- 공개 URL: https://youtube.com/shorts/yIVxmE3Vqg8 (영상 ID `yIVxmE3Vqg8`, 0:49, 1080×1920 24fps, 전체공개·아동용 아님)
+- 제목(KO): 코피에 고개를 뒤로 젖히면 안 되는 이유 | 잘의정바
+- 제목(EN/JA): Nosebleed? Don't Tilt Your Head Back #Shorts / 鼻血で頭を後ろにそらせてはいけない理由 #Shorts
+- 자막: 한국어·영어·일본어 수동 자막 3종 게시(스튜디오 언어 화면 "1개 게시됨" × 2, 제목 및 설명 "게시됨" × 2)
+- 첫 댓글: `@promokorea` 명의 칼럼 링크(224497669842)+블로그 링크 → **고정 완료**("@promokorea님이 고정함")
+- 설명란: MM:SS 타임스탬프 10개, 칼럼·블로그·크리에이터샵 링크, 해시태그 14개(앞 5개 4글자 이내)
+- 제작: Typecast `ssfm-v31`(닥터 온 상현·보람 도윤·가온 다은) 10비트, 3D 병원 배경 + 검은 테두리 종이인형
+- 산출물: `downloads/Day23_코피지혈_축농증_쇼츠.mp4`(49.25초), `content/2026-11-30-01/video/{shorts_script.md,scene_times.json,youtube_metadata.md}`, `work/day23_{ko,en,ja}.srt`, `generate_day23_shorts.py`, `make_day23_srt.py`
+- 검증: `downloads/2026-11-30-day23-medical-shorts-pinned.png`(재생+자막+고정 댓글), `downloads/2026-11-30-day23-studio-다국어-자막-게시.png`
+- 보고: 슬랙 `#pickle-geongtae`(1795998880.844449) · `#reels`(1795998881.241929)

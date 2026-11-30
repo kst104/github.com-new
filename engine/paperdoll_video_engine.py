@@ -4,7 +4,8 @@
 
 레이아웃 (1080x1920)
 - 상단 1/5 (y=0~380, 흰색): '잘못된 의료 정보 바로잡기' + 주황 박스 '잘.의.정.바 · 주제'
-- 하단 4/5 (y=380~1920): clinic_bg_9x16.png 꽉 채움 + 검은 테두리 2D 종이인형 캐릭터가
+- 하단 4/5 (y=380~1920): 테마 배경 꽉 채움 + 검은 테두리 2D 종이인형 캐릭터가
+  (잘.의.정.바 = clinic_bg_9x16.png 대형병원 3D 조감도 / 올.주.선.이 = stock_bg_9x16.png 주식 차트 칠판)
   대사에 맞춰 까딱까딱 흔들리고 톡톡 튀어 오른다. 하단 안전 영역 위 한 줄 자막과 얇은 안내문.
 - 대사는 캐릭터별 Edge-TTS 음성(voices.json)으로 생성하고, 발화 구간에 맞춰 씬을 이어 붙인다.
 
@@ -29,7 +30,9 @@ from engine.chalkboard_video_engine import FFMPEG_PATH  # noqa: F401
 BASE = Path(__file__).resolve().parents[1]
 ASSETS = BASE / "assets"
 CHARS = ASSETS / "characters"
-BG_9X16 = ASSETS / "backgrounds" / "clinic_bg_9x16.png"
+BG_DIR = ASSETS / "backgrounds"
+BG_9X16 = BG_DIR / "clinic_bg_9x16.png"          # 잘.의.정.바 기본(대형병원 3D 조감도)
+STOCK_BG_9X16 = BG_DIR / "stock_bg_9x16.png"      # 올.주.선.이 기본(주식시장 차트 칠판)
 VOICES_JSON = CHARS / "voices.json"
 FONT_REG = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
 
@@ -46,8 +49,36 @@ GREY = (105, 105, 105)
 
 BRAND = "잘.의.정.바"
 TITLE = "잘못된 의료 정보 바로잡기"
-FOOTER = "잘.의.정.바 · 자세한 칼럼은 프로필 링크"
+FOOTER = "잘.의.정.바 · 자세한 칼럼은 댓글 참조"
 SUBSCRIBE_TEXT = "구독·알림·좋아요는 힘이 됩니다"
+MONO_REG = "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf"
+MONO_BOLD = "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"
+
+# 채널별 헤더·하단 문구와 배경. render 전에 set_theme()으로 바꾼다(기본값은 잘.의.정.바).
+#   bg: 배경 PNG 경로(Path 또는 str). None이면 브랜드 기본 배경을 쓴다.
+THEME = {"brand": BRAND, "title": TITLE, "footer": FOOTER, "subscribe": SUBSCRIBE_TEXT, "bg": None}
+
+# set_theme(bg_path=...)처럼 다른 이름으로 넘겨도 받는다.
+THEME_ALIASES = {"bg_path": "bg", "background": "bg", "bg_image": "bg"}
+
+# 브랜드별 기본 배경
+BRAND_BG = {"올.주.선.이": STOCK_BG_9X16}
+
+
+def set_theme(**kwargs):
+    """brand / title / footer / subscribe / bg(배경 PNG 경로)를 채널에 맞게 바꾼다.
+
+    넘기지 않은 값은 유지한다. bg를 None으로 넘기면 브랜드 기본 배경으로 되돌린다.
+    """
+    for key, value in kwargs.items():
+        key = THEME_ALIASES.get(key, key)
+        if key not in THEME:
+            continue
+        if key == "bg":
+            THEME["bg"] = None if value is None else Path(value)
+        elif value is not None:
+            THEME[key] = value
+    _BG_CACHE.pop("bg", None)
 
 # 캐릭터별 입 좌표(원본 투명 PNG 픽셀 기준): (x, y, 입 너비, 입 높이)
 MOUTH_ANCHORS = {
@@ -58,7 +89,7 @@ MOUTH_ANCHORS = {
     "girl": (339, 505, 90, 62),
     "grandpa": (300, 470, 76, 26),
     "grandma": (302, 470, 78, 28),
-    "adult_man": (345, 558, 84, 52),
+    "adult_man": (309, 474, 100, 46),
 }
 MOUTH_INK = (150, 62, 56)
 MOUTH_TONGUE = (219, 116, 106)
@@ -191,7 +222,10 @@ def audio_envelope(mp3: str, fps: int = FPS) -> list[float]:
 
 def synthesize(beats: list[dict], temp_dir: Path, voices: dict, engine: str = "typecast") -> list[dict]:
     temp_dir.mkdir(parents=True, exist_ok=True)
-    if engine == "typecast":
+    if engine == "prebuilt":
+        # 비트에 이미 audio 경로가 들어 있다(타입변경 스튜디오에서 내려반은 wav 등).
+        pass
+    elif engine == "typecast":
         for i, b in enumerate(beats, 1):
             cfg = voices[b["speaker"]]["typecast"]
             typecast_tts(b["text"], temp_dir / f"beat_{i:02d}.wav", cfg)
@@ -203,9 +237,12 @@ def synthesize(beats: list[dict], temp_dir: Path, voices: dict, engine: str = "t
                 await _tts(b["text"], temp_dir / f"beat_{i:02d}.mp3", cfg["voice"], cfg["rate"],
                            cfg.get("pitch", "+0Hz"))
         asyncio.run(run())
-    ext = "wav" if engine == "typecast" else "mp3"
+    ext = "wav" if engine in ("typecast", "prebuilt") else "mp3"
     for i, b in enumerate(beats, 1):
-        b["audio"] = str(temp_dir / f"beat_{i:02d}.{ext}")
+        if engine == "prebuilt":
+            pass
+        else:
+            b["audio"] = str(temp_dir / f"beat_{i:02d}.{ext}")
         b["dur"] = probe_duration(Path(b["audio"]))
         b["env"] = audio_envelope(b["audio"])
     return beats
@@ -224,10 +261,19 @@ def probe_duration(path: Path) -> float:
 _BG_CACHE = {}
 
 
+def background_path() -> Path:
+    """이번 렌더에 쓸 배경 PNG. set_theme(bg=...) > 브랜드 기본 > 병원 배경 순."""
+    if THEME.get("bg"):
+        return Path(THEME["bg"])
+    return BRAND_BG.get(THEME.get("brand"), BG_9X16)
+
+
 def body_background() -> Image.Image:
-    if "bg" not in _BG_CACHE:
-        raw = Image.open(BG_9X16).convert("RGB")
+    path = background_path()
+    if _BG_CACHE.get("bg_path") != path:
+        raw = Image.open(path).convert("RGB")
         _BG_CACHE["bg"] = cover_crop(raw, W, H - HEADER_H, bias=0.45)
+        _BG_CACHE["bg_path"] = path
     return _BG_CACHE["bg"]
 
 
@@ -255,10 +301,10 @@ def shadow_sprite(width: int, height: int = 44) -> Image.Image:
 def draw_header(img: Image.Image, topic_keyword: str):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, HEADER_H], fill=(255, 255, 255))
-    f_title, bb = fit_font(TITLE, W - 120, 54, 36)
-    bold_text(d, (W // 2, 74), TITLE, f_title, INK, anchor="mm", weight=2)
+    f_title, bb = fit_font(THEME["title"], W - 120, 54, 36)
+    bold_text(d, (W // 2, 74), THEME["title"], f_title, INK, anchor="mm", weight=2)
 
-    box_line = f"{BRAND} · {topic_keyword}" if topic_keyword else BRAND
+    box_line = f"{THEME['brand']} · {topic_keyword}" if topic_keyword else THEME["brand"]
     f_box, bb2 = fit_font(box_line, W - 180, 46, 30)
     tw, th = bb2[2] - bb2[0], bb2[3] - bb2[1]
     pad_x, pad_y = 34, 16
@@ -272,6 +318,8 @@ def draw_header(img: Image.Image, topic_keyword: str):
 
 
 def draw_chapter_pill(img: Image.Image, chapter: str):
+    if not chapter:
+        return
     f, bb = fit_font(chapter, 520, 34, 24)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
     pad = 18
@@ -323,7 +371,7 @@ def draw_caption(img: Image.Image, text: str):
 
 def draw_footer(img: Image.Image):
     f = font(26)
-    text = FOOTER
+    text = THEME["footer"]
     tw = f.getbbox(text)[2] - f.getbbox(text)[0]
     panel = rounded_panel((tw + 44, 54), 14, (255, 255, 255, 150))
     img.alpha_composite(panel, ((W - panel.width) // 2, FOOTER_Y))
@@ -332,14 +380,14 @@ def draw_footer(img: Image.Image):
 
 
 def draw_subscribe(img: Image.Image):
-    f, bb = fit_font(SUBSCRIBE_TEXT, W - 160, 34, 24)
+    f, bb = fit_font(THEME["subscribe"], W - 160, 34, 24)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
     panel = rounded_panel((tw + 60, th + 28), (th + 28) // 2, (238, 108, 22, 235),
                           outline=(255, 255, 255, 215), width=3)
     x = (W - panel.width) // 2
     img.alpha_composite(panel, (x, HEADER_H + 84))
     d = ImageDraw.Draw(img)
-    d.text((W // 2, HEADER_H + 84 + panel.height // 2), SUBSCRIBE_TEXT, font=f,
+    d.text((W // 2, HEADER_H + 84 + panel.height // 2), THEME["subscribe"], font=f,
            fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=(255, 255, 255))
 
 
@@ -402,17 +450,92 @@ def draw_teaser_badge(img: Image.Image, text: str):
     d.text((W // 2, HEADER_H + 96 + panel.height // 2), text, font=f, fill=(255, 255, 255), anchor="mm")
 
 
+def content_panel(spec: dict) -> Image.Image:
+    """설명 구간에 올리는 자료 카드.
+
+    kind="chart": 차트 이미지를 흰 카드 안에 비율 유지로 넣고 제목·핵심 수치를 붙인다.
+    kind="formula": 키움 수식 같은 코드 블록을 어두운 카드에 등폭 글꼴로 보여 준다.
+    """
+    w, h = spec.get("size", (980, 610))
+    kind = spec.get("kind", "chart")
+    title = spec.get("title", "")
+    subtitle = spec.get("subtitle", "")
+    note = spec.get("note", "")
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    top = 84 if title else 20
+    bottom = 78 if note else 20
+
+    if kind == "chart":
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=(255, 255, 255, 248),
+                            outline=(24, 24, 24, 64), width=3)
+        src = Image.open(spec["path"]).convert("RGB")
+        inner_w, inner_h = w - 44, h - top - bottom
+        scale = min(inner_w / src.width, inner_h / src.height)
+        im = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
+        px = (w - im.width) // 2
+        py = top + (inner_h - im.height) // 2
+        card.paste(im, (px, py))
+        d.rectangle([px - 1, py - 1, px + im.width, py + im.height], outline=(0, 0, 0, 46), width=2)
+        if title:
+            f, _ = fit_font(title, w - 320, 36, 24)
+            bold_text(d, (26, 22), title, f, (16, 16, 16, 255), weight=1)
+        if subtitle:
+            f2, _ = fit_font(subtitle, 300, 26, 18)
+            d.text((w - 26, 30), subtitle, font=f2, fill=GREY + (255,), anchor="ra")
+    else:
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=(26, 32, 44, 250),
+                            outline=(96, 168, 255, 180), width=3)
+        if title:
+            f, _ = fit_font(title, w - 60, 36, 24)
+            bold_text(d, (30, 22), title, f, (255, 255, 255, 255), weight=1)
+        if subtitle:
+            f2, _ = fit_font(subtitle, 320, 26, 18)
+            d.text((w - 30, 30), subtitle, font=f2, fill=(150, 200, 255, 255), anchor="ra")
+        lines = spec.get("lines", [])
+        mono_size = spec.get("mono_size", 40)
+        while mono_size > 18:
+            fm = ImageFont.truetype(MONO_BOLD, mono_size)
+            if max(d.textlength(ln, font=fm) for ln in lines) <= w - 92:
+                break
+            mono_size -= 2
+        line_h = int(mono_size * 1.55)
+        total_h = len(lines) * line_h
+        cy = top + ((h - top - bottom) - total_h) // 2
+        for ln in lines:
+            color = (255, 214, 110, 255) if ln.strip().startswith("VL") else (206, 232, 255, 255)
+            d.text((46, cy), ln, font=fm, fill=color)
+            cy += line_h
+
+    if note:
+        pill = spec.get("note_color", ORANGE)
+        f3, bb3 = fit_font(note, w - 100, 34, 22)
+        tw, th = bb3[2] - bb3[0], bb3[3] - bb3[1]
+        pw, ph = min(w - 44, tw + 52), th + 34
+        px_ = (w - pw) // 2
+        py_ = h - ph - 20
+        d.rounded_rectangle([px_, py_, px_ + pw - 1, py_ + ph - 1], radius=14, fill=pill + (250,))
+        bold_text(d, (w // 2, py_ + ph // 2), note, f3, (255, 255, 255, 255), anchor="mm", weight=1)
+    return card
+
+
+def draw_content_panel(img: Image.Image, spec: dict):
+    box = spec.get("box", [50, 398, 1030, 1008])
+    card = content_panel({**spec, "size": (box[2] - box[0], box[3] - box[1])})
+    img.alpha_composite(card, (box[0], box[1]))
+
+
 def build_base(beat: dict, keyword: str, topic_keyword: str) -> Image.Image:
     base = Image.new("RGBA", (W, H), (255, 255, 255, 255))
     draw_header(base, topic_keyword)
     base.paste(body_background(), (0, HEADER_H))
     draw_chapter_pill(base, beat["chapter"])
+    if beat.get("panel"):
+        draw_content_panel(base, beat["panel"])
     if beat.get("memo"):
         memo = draw_memo(beat["memo"])
         base.alpha_composite(memo, (34, 500))
-    elif keyword and not beat.get("closeup"):
-        chip = memo_chip(keyword)
-        base.alpha_composite(chip, (W - chip.width - 44, HEADER_H + 26))
+    # 키워드 칩은 render_frames가 프레임마다 슬라이드 애니메이션으로 그린다(여기서는 그리지 않음).
     if beat.get("badge"):
         draw_teaser_badge(base, beat["badge"])
     draw_caption(base, beat["caption"])
@@ -451,33 +574,32 @@ def face_color(name: str):
 
 
 def mouth_sprite(name: str, level: float) -> Image.Image:
-    """원래 입 전체를 같은 피부색으로 덮고, 그 중심에 카툰 입을 그린 조각."""
+    """원래 입과 그 테두리까지 주변 피부색으로 완전히 지운 뒤, 그 중심에 깔끔한 입만 그린다."""
     level = min(_LEVELS, key=lambda v: abs(v - level))
     key = ("mouth", name, level)
     if key in _BG_CACHE:
         return _BG_CACHE[key]
     cx, cy, cw, ch = MOUTH_ANCHORS[name]
     skin = face_color(name)
-    cw2, ch2 = int(cw * 1.06), int(ch * 1.18)          # 원래 입 윗니까지 확실히 덮는다
-    cy2 = cy - int(ch * 0.06)
-    pad = int(min(cw2, ch2) * 0.28)
+    # 원본 입의 검은 테두리까지 100% 덮되 턱선을 넘지 않도록 패치 비율을 정밀 조정
+    cw2, ch2 = int(cw * 1.24), int(ch * 1.30)
+    pad = max(10, int(min(cw2, ch2) * 0.16))
     w, h = cw2 + pad * 2, ch2 + pad * 2
     im = Image.new("RGBA", (w, h), skin + (0,))
     mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([pad, pad, pad + cw2 - 1, pad + ch2 - 1],
-                                           radius=int(ch2 * 0.40), fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(max(4, int(pad * 0.55))))
+    # 안쪽은 100% 불투명(255)하게 유지하고 바깥쪽 여백(pad)에만 부드럽게 페더링을 준다
+    ImageDraw.Draw(mask).ellipse([pad // 2, pad // 2, w - pad // 2 - 1, h - pad // 2 - 1], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(max(4, pad // 3)))
     im.putalpha(mask)
-    mouth_center = (w / 2, h / 2 + (cy - cy2) * 0)
     d = ImageDraw.Draw(im)
     mw, mh = cw * 0.78, ch * 0.70
     cxm = w / 2
-    cym = h / 2 + (cy - cy2) * 0
+    cym = h / 2
     lip = max(2, int(mh * 0.11))
     if level <= 0.16:
-        # 다문 입: 살짝 올라간 미소 선 하나만 남긴다
-        d.line([(cxm - mw * 0.40, cym + mh * 0.04), (cxm - mw * 0.12, cym + mh * 0.14),
-                (cxm + mw * 0.16, cym + mh * 0.14), (cxm + mw * 0.40, cym + mh * 0.02)],
+        # 다문 입: 살짝 올라간 미소 선 하나만 깔끔하게
+        d.line([(cxm - mw * 0.38, cym + mh * 0.04), (cxm - mw * 0.12, cym + mh * 0.13),
+                (cxm + mw * 0.14, cym + mh * 0.13), (cxm + mw * 0.38, cym + mh * 0.02)],
                fill=LIP_LINE, width=lip, joint="curve")
     else:
         ow, oh = mw * (0.62 + 0.28 * level), mh * level
@@ -514,6 +636,9 @@ def draw_mouth(frame: Image.Image, name: str, height: int, crop: float | None, s
 def render_frames(beats: list[dict], timeline: list[dict], out_raw, keyword_by_beat: list[str],
                   topic_keyword: str):
     base_cache = [build_base(b, keyword_by_beat[i], topic_keyword) for i, b in enumerate(beats)]
+    # 키워드 칩은 구독 안내 pill 아래에 둔다(둘이 겹치지 않게)
+    _sf, _sb = fit_font(THEME["subscribe"], W - 160, 34, 24)
+    chip_y = HEADER_H + 84 + (_sb[3] - _sb[1]) + 28 + 24
     total = timeline[-1]["end"]
     n_frames = int(math.ceil(total * FPS))
     idx = 0
@@ -550,14 +675,15 @@ def render_frames(beats: list[dict], timeline: list[dict], out_raw, keyword_by_b
                 openness = env[fi] if 0 <= fi < len(env) else 0.0
                 draw_mouth(frame, name, height, slot.get("crop"), x, y, openness)
 
-        if keyword_by_beat[idx] and not beat.get("memo") and not beat.get("closeup"):
+        if keyword_by_beat[idx] and not beat.get("memo") and not beat.get("closeup") \
+                and not beat.get("panel"):
             chip = memo_chip(keyword_by_beat[idx])
             slide = 1.0
             if local < 0.4:
                 slide = local / 0.4
             easing = 1 - (1 - slide) ** 3
             x = int((W - chip.width - 44) + (1 - easing) * 160)
-            frame.alpha_composite(chip, (x, HEADER_H + 26))
+            frame.alpha_composite(chip, (x, chip_y))
 
         out_raw.write(frame.convert("RGB").tobytes())
 
@@ -579,11 +705,12 @@ def build_audio(beats: list[dict], timeline: list[dict], out_mp3: Path):
 # --------------------------------------------------------------------------- 메인
 def render_paperdoll_shorts(beats: list[dict], out_path: str, topic_keyword: str,
                             temp_dir: str, keyword_by_beat: list[str] | None = None,
-                            gap: float = 0.35):
+                            gap: float = 0.35, engine: str = "typecast"):
     temp = Path(temp_dir)
     temp.mkdir(parents=True, exist_ok=True)
+    print(f"  배경: {background_path()}")
     voices = load_voice_config()
-    beats = synthesize(beats, temp, voices)
+    beats = synthesize(beats, temp, voices, engine=engine)
     keyword_by_beat = keyword_by_beat or ["" for _ in beats]
 
     timeline, acc = [], 0.0

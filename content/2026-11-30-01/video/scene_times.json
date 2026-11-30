@@ -1,0 +1,95 @@
+{
+  "beats": [
+    {
+      "beat": 1,
+      "start": "00:00",
+      "start_sec": 0.0,
+      "duration": 3.52,
+      "chapter": "오늘의 질문",
+      "caption": "코피 나면 고개를 뒤로?",
+      "speaker": "보람"
+    },
+    {
+      "beat": 2,
+      "start": "00:04",
+      "start_sec": 3.52,
+      "duration": 5.27,
+      "chapter": "가장 흔한 실수",
+      "caption": "피가 목으로 넘어가 토할 수 있습니다",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 3,
+      "start": "00:09",
+      "start_sec": 8.79,
+      "duration": 4.97,
+      "chapter": "정답은 앞으로",
+      "caption": "앉아서 앞 숙이고 콧방울 10분",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 4,
+      "start": "00:14",
+      "start_sec": 13.76,
+      "duration": 5.52,
+      "chapter": "이건 하지 마세요",
+      "caption": "피는 삼키지 말고 뱉으세요",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 5,
+      "start": "00:19",
+      "start_sec": 19.28,
+      "duration": 4.42,
+      "chapter": "겨울 코막힘",
+      "caption": "코막힘은 습도 문제일 수 있습니다",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 6,
+      "start": "00:24",
+      "start_sec": 23.7,
+      "duration": 6.32,
+      "chapter": "감기 vs 축농증",
+      "caption": "10일 넘게 안 낫는다면 축농증",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 7,
+      "start": "00:30",
+      "start_sec": 30.02,
+      "duration": 5.77,
+      "chapter": "응급실 신호",
+      "caption": "눈 주위 부종 · 고열 · 목 뻣뻣함",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 8,
+      "start": "00:36",
+      "start_sec": 35.79,
+      "duration": 3.92,
+      "chapter": "언제 병원에",
+      "caption": "그럼 코피가 20분 넘게 안 멈추면요?",
+      "speaker": "보람"
+    },
+    {
+      "beat": 9,
+      "start": "00:40",
+      "start_sec": 39.71,
+      "duration": 5.47,
+      "chapter": "바로 응급실",
+      "caption": "20분이면 바로 응급실입니다",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 10,
+      "start": "00:45",
+      "start_sec": 45.18,
+      "duration": 4.07,
+      "chapter": "다음 편 예고",
+      "caption": "다음 편: 아이 고열과 열성경련",
+      "speaker": "닥터 온"
+    }
+  ],
+  "total_sec": 49.25
+}
