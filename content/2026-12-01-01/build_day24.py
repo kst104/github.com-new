@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DAY = ROOT / "content" / "2026-11-30-01"
+DAY = ROOT / "content" / "2026-12-01-01"
 RAW = "https://raw.githubusercontent.com/kst104/github.com-new/main/content/2026-12-01-01/images_v2/"
 
 P_STYLE = "font-size: 16px; line-height: 1.8; color: #334155; margin-bottom: 12px;"
