@@ -525,11 +525,39 @@ def draw_content_panel(img: Image.Image, spec: dict):
     img.alpha_composite(card, (box[0], box[1]))
 
 
+def draw_shot(img: Image.Image, spec):
+    """승태 님 시스템 화면 캡처를 잘라 한 컷으로 보여준다(캐릭터 없는 컷 전용).
+
+    spec: {"path": 경로, "crop": [l,t,r,b] (원본 기준, 선택), "box": [x,y,w,h]}
+    box 안에 꽉 차게(cover) 맞추고 가운데 정렬, 얇은 테두리와 그림자를 붙인다.
+    """
+    src = Image.open(spec["path"]).convert("RGB")
+    if spec.get("crop"):
+        src = src.crop(tuple(spec["crop"]))
+    box = spec.get("box", [70, 500, 1010, 1300])
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    ratio = max(bw / src.width, bh / src.height)
+    resized = src.resize((max(1, int(round(src.width * ratio))), max(1, int(round(src.height * ratio)))),
+                         Image.LANCZOS)
+    left = (resized.width - bw) // 2
+    top = (resized.height - bh) // 2
+    crop = resized.crop((left, top, left + bw, top + bh))
+    shadow = Image.new("RGBA", (bw + 24, bh + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([12, 12, bw + 12, bh + 12], radius=18, fill=(0, 0, 0, 90))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(9))
+    img.alpha_composite(shadow, (box[0] - 12, box[1] - 6))
+    img.paste(crop, (box[0], box[1]))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([box[0], box[1], box[2], box[3]], radius=14, outline=(255, 255, 255, 235), width=4)
+
+
 def build_base(beat: dict, keyword: str, topic_keyword: str) -> Image.Image:
     base = Image.new("RGBA", (W, H), (255, 255, 255, 255))
     draw_header(base, topic_keyword)
     base.paste(body_background(), (0, HEADER_H))
     draw_chapter_pill(base, beat["chapter"])
+    if beat.get("shot"):
+        draw_shot(base, beat["shot"])
     if beat.get("panel"):
         draw_content_panel(base, beat["panel"])
     if beat.get("memo"):
