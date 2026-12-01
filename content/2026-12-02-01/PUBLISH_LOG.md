@@ -28,6 +28,18 @@
 - 노션 콘텐츠 보드 Day 25 행(`41ccac32-3750-81e7-b703-e775db3dc9dd`): 상태 `발행완료`, 허브ID `2026-12-02-01`, GitHub 링크, 발행 URL, 수정일 2026-12-02.
 - 위키 `kst104/wikiwi`: `wiki/medical/emergency/nighttime-chest-pain.md` 신규.
 
+## 유튜브 쇼츠 (2026-12-02 08:1x 게시)
+
+- 영상: `downloads/Day25_심야흉통_쇼츠.mp4` · 49.65초 · 1080×1920 · 24fps · 종이인형 10비트(보람·닥터 온·가온, Typecast `ssfm-v31`)
+- URL: https://youtube.com/shorts/C9UwsWAS0o4 (영상 ID `C9UwsWAS0o4`) · 전체공개 · 아동용 아님 · 변경/합성 콘텐츠 `예`
+- 제작: `generate_day25_shorts.py`(대본 `video/shorts_script.md`, 비트 타임 `video/scene_times.json`), 자막 `make_day25_srt.py` → `work/day25_{ko,en,ja}.srt`·`subtitles/`
+- 메타데이터: `video/youtube_metadata.md` (한/영/일 제목·설명·타임스탬프·태그 15개)
+- 다국어: 영어·일본어 제목·설명 게시, 수동 자막 한/영/일 3종 게시
+- 첫 댓글: 칼럼 `224500673176` + 블로그 링크, `@promokorea` 고정
+- 검증 스크린샷: `downloads/2026-12-02-day25-studio-공개상태.png`, `downloads/2026-12-02-day25-공개-고정댓글.png`, `downloads/2026-12-02-day25-shorts-공개재생.png`, `downloads/2026-12-02-day25-studio-다국어-자막.png`
+- 슬랙: `#reels` 스레드 `1795757186.521619` → ts `1796167751.762889` / `#pickle-geongtae` 스레드 `1795551313.480359` → ts `1796167757.490709`
+- 판단: 제공 삽화 6장은 캐릭터·메모지가 포함된 블로그용 1200×900이라 영상에 얹으면 이중 노출 — 영상은 Day 23·24와 같은 종이인형+메모지+자막 구성으로 통일.
+
 ## 다음 회차 참고
 
 - 네이버 태그 입력은 공백에서 단어별로 쪼개지므로 `#밤에가슴답답한이유`처럼 붙여 쓴 단일 토큰으로 넣어야 한다.

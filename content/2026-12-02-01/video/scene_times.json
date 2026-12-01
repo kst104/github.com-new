@@ -1,0 +1,95 @@
+{
+  "beats": [
+    {
+      "beat": 1,
+      "start": "00:00",
+      "start_sec": 0.0,
+      "duration": 5.97,
+      "chapter": "오늘의 질문",
+      "caption": "밤 가슴 답답, '체한 것 같다'고 넘기면",
+      "speaker": "보람"
+    },
+    {
+      "beat": 2,
+      "start": "00:06",
+      "start_sec": 5.97,
+      "duration": 4.67,
+      "chapter": "바로 답합니다",
+      "caption": "그 '답답함', 심장 신호일 수 있습니다",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 3,
+      "start": "00:11",
+      "start_sec": 10.64,
+      "duration": 5.72,
+      "chapter": "감별의 축",
+      "caption": "어떻게·얼마나·무엇이 낫게 했나",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 4,
+      "start": "00:16",
+      "start_sec": 16.36,
+      "duration": 5.42,
+      "chapter": "역류성 식도염",
+      "caption": "앉으면 가라앉고 누우면 타는 듯",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 5,
+      "start": "00:22",
+      "start_sec": 21.78,
+      "duration": 5.17,
+      "chapter": "협심증",
+      "caption": "5~15분 조이고 턱·왼팔로 번짐",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 6,
+      "start": "00:27",
+      "start_sec": 26.95,
+      "duration": 5.27,
+      "chapter": "대동맥박리",
+      "caption": "갑자기 최고조, 등 견갑골 사이로",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 7,
+      "start": "00:32",
+      "start_sec": 32.22,
+      "duration": 5.27,
+      "chapter": "즉시 119",
+      "caption": "20분 초과·식은땀·호흡곤란이면 119",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 8,
+      "start": "00:37",
+      "start_sec": 37.49,
+      "duration": 3.67,
+      "chapter": "환자가 묻습니다",
+      "caption": "소화제 먹고 한 시간만 더?",
+      "speaker": "가온"
+    },
+    {
+      "beat": 9,
+      "start": "00:41",
+      "start_sec": 41.16,
+      "duration": 4.27,
+      "chapter": "절대 안 됩니다",
+      "caption": "그 한 시간에 심장근육이 죽습니다",
+      "speaker": "닥터 온"
+    },
+    {
+      "beat": 10,
+      "start": "00:45",
+      "start_sec": 45.43,
+      "duration": 4.22,
+      "chapter": "다음 편 예고",
+      "caption": "다음 편: 손끝이 하얗게 변할 때",
+      "speaker": "닥터 온"
+    }
+  ],
+  "total_sec": 49.65
+}
