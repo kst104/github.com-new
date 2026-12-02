@@ -33,5 +33,5 @@
 
 - `scheduled-actions/📝-day-26-블로그-원격-로그인-재시도-발행/action.md` — 2026-12-03 12:00·18:00에 원격 로그인을 재시도하고, 성공하면 이 HTML을 붙여넣어 두 편을 발행한 뒤 노션·슬랙·이 로그를 갱신한다. RSS로 이미 올라간 글은 건너뛰어 중복 발행을 막는다.
 - 원격 로그인이 계속 차단되면 승태 님 기기(로그인 유지된 브라우저)에서 아래 두 링크를 열어 전체 선택·복사 후 스마트에디터에 붙여넣고, 제목·카테고리·태그만 지정해 발행.
-  - 대중용: https://rawcdn.githack.com/kst104/github.com-new/6cad819/content/2026-12-03-01/publish/pub.html
-  - 임상: https://rawcdn.githack.com/kst104/github.com-new/6cad819/content/2026-12-03-01/publish/clin.html
+  - 대중용: https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.com-new/6cad819/content/2026-12-03-01/publish/pub.html
+  - 임상: https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.com-new/6cad819/content/2026-12-03-01/publish/clin.html
