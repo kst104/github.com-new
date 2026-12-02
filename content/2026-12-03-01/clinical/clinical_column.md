@@ -138,13 +138,13 @@
 
 ## 참고 문헌
 
-1. Tintinalli JE, et al. *Tintinalli's Emergency Medicine: A Comprehensive Study Guide.* 9th ed. McGraw-Hill; Raynaud Phenomenon; Peripheral Arterial Disease; Vascular Emergencies.
-2. Herrick AL, Wigley FM. Raynaud's phenomenon. *Best Pract Res Clin Rheumatol.* 2020;34(1):101474.
-3. Wigley FM, Flavahan NA. Raynaud's Phenomenon. *N Engl J Med.* 2016;375(6):556-565.
-4. Cutolo M, et al. Nailfold capillaroscopy in rheumatology: its role in diagnosis, prognosis and monitoring. *Nat Rev Rheumatol.* 2018;14:345-356.
+1. Tintinalli JE, et al. Tintinalli's Emergency Medicine: A Comprehensive Study Guide. 9th ed. McGraw-Hill; Raynaud Phenomenon; Peripheral Arterial Disease; Vascular Emergencies.
+2. Herrick AL, Wigley FM. Raynaud's phenomenon. Best Pract Res Clin Rheumatol. 2020;34(1):101474.
+3. Wigley FM, Flavahan NA. Raynaud's Phenomenon. N Engl J Med. 2016;375(6):556-565.
+4. Cutolo M, et al. Nailfold capillaroscopy in rheumatology: its role in diagnosis, prognosis and monitoring. Nat Rev Rheumatol. 2018;14:345-356.
 5. 2024 EULAR recommendations for the management of systemic sclerosis-associated Raynaud's phenomenon and digital ulcers (요지).
 6. 2022 ACR/EULAR classification criteria for systemic sclerosis.
-7. Pope JE, et al. Raynaud's phenomenon: a systematic review of treatment. *J Rheumatol.* 2020.
-8. Ratchford EV, Evans NS. Raynaud's phenomenon. *Vasc Med.* 2015;20(3):281-283.
-9. Mills JL Sr, et al. Buerger's disease: diagnosis and management. *J Vasc Surg.* 2017.
+7. Pope JE, et al. Raynaud's phenomenon: a systematic review of treatment. J Rheumatol. 2020.
+8. Ratchford EV, Evans NS. Raynaud's phenomenon. Vasc Med. 2015;20(3):281-283.
+9. Mills JL Sr, et al. Buerger's disease: diagnosis and management. J Vasc Surg. 2017.
 10. 국내 위키 kst104/wikiwi: emergency/raynaud-phenomenon, emergency/peripheral-arterial-occlusion.
