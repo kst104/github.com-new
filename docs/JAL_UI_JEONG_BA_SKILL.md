@@ -376,7 +376,7 @@ Ryouta Takahashi `tc_62baac31e1c614d37b9160e3`, `adult_woman` Haruna Suzuki
 
 ```bash
 cd work/papercraft-day24/hybrid_NN
-ffmpeg -y -i hybrid_ko.mp4 -c:v libx264 -preset slow -crf 29 \
+/workspace/.local/bin/ffmpeg -y -i hybrid_ko.mp4 -c:v libx264 -preset slow -crf 29 \
   -maxrate 1050k -bufsize 2300k -pix_fmt yuv420p -g 48 \
   -c:a aac -b:a 96k -movflags +faststart hybrid_ko_up.mp4
 ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
