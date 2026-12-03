@@ -53,7 +53,7 @@ description: >-
   **05:30까지 `#reels`에 "지연+예상 시각"을 먼저 알린다**(조용히 넘어가지 않는다).
 - **영상은 컨펌 후 업로드** — 피클이 승태 님께 미리보기를 보여드리고 컨펌을 받은 뒤에만 올린다.
   오르카릴스는 업로드하지도, 컨펌을 기다리지도 않는다(다음 회차를 준비한다).
-- 새 주제의 영어·일본어판은 3D art를 언어별로 다시 렌더해야 해 **편당 25~30분이 더** 걸린다(한국어는 기존 무대·음성 캐시를 다시 쓴다).
+- 새 주제의 영어·일본어판도 **3D를 다시 렌더하지 않는다** — 브리지는 Day 24 무자막 프레임에서 뽑은 것을 매일 그대로 쓰고, 카드·캐릭터 컷·음성만 그 언어·그 주제로 바꾼다.
 - 전달 창구는 `#reels`(`C0CKTUB04FP`) 하나다. DM은 긴급 연락용으로만 쓴다.
 
 ### 슬랙 채널·멤버 ID
@@ -284,10 +284,10 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 | :--- | :--- | :--- |
 | 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `bridges` `cards` `sect N` `endcard` `assemble` |
 | 조립 설명 | `work/papercraft-day24/hybrid_v2/README.md` | 세그먼트 타임코드·인수인계 메모 |
-| 한국어 브리지 | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | 한국어 자막·정류장 표지가 **화면에 박혀 있음** |
-| 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (12fps, 132.17초) | 자막·타이틀이 없는 원본. 영어·일본어 브리지의 소스 |
-| 페이퍼크래프트 무대 | `work/papercraft-day24/scene.js` + `timeline.js` + `harness.js` + `lib/` | 3D 무대. `art/memo1~4·title·end`를 바꿔 재렌더 |
-| 3D 아트 | `work/papercraft-day24/art/memo1~4.png`(1000×660 RGBA), `title.png`(1500×560), `end.png`(1400×900) | 정류장 팝업 메모·타이틀·엔딩 |
+| 한국어 브리지 | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | Day 24 데모에서 잘라 **한국어 자막이 박힌** 클립. 다른 언어에는 쓰지 않는다 |
+| 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (12fps, 132.17초) | **글자가 전혀 없는 원본**. 브리지는 여기서 뽑는다(3D 재렌더 없음) |
+| 페이퍼크래프트 무대 | `work/papercraft-day24/scene.js` + `timeline.js` + `harness.js` + `lib/` | 고정 무대. 매일 그대로 쓴다 |
+| 3D 아트(참고) | `work/papercraft-day24/art/memo1~4.png`, `title.png`, `end.png` | 씬이 불러오기만 하고 화면에 그리지 않는다. 바꿀 필요 없음 |
 | 한국어 음성 | `work/papercraft-day24/audio/beat01~18.mp3` | Day 24 Typecast 캐시(다른 주제는 새로 합성) |
 | 앰비언스 | `work/papercraft-day24/audio/paper.wav` | 카드 구간 배경 |
 | 완성 참조본 | `downloads/2026-12-03-day24-papercraft-hybrid-v2.mp4` | 규격·길이·톤 기준 |
@@ -308,19 +308,16 @@ cd work/papercraft-day24
 
 ### 6.4 하루 제작 순서 (새 주제로 한 회차)
 
-1. **회차 폴더**: `work/papercraft-day24/hybrid_v2/`를 복사해 `work/papercraft-day24/hybrid_{NN}/`로 만든다(NN = Day). `build_v2.py` 맨 위 `DEMO`(그날 페이퍼크래프트 원본)·`BRIDGES`·`AUDIO`·`OUT`·`FONT` 상수와 `CARDS`·`SECTIONS` 표를 그날 것으로 바꾼다.
-2. **3D 아트 6장**: 그날 4챕터 문구로 `art/memo1~4.png` + `title.png` + `end.png`를 만든다. 크림 카드·나무 테이프·모서리는 Day 24 파일을 그대로 두고 **글자만** 바꾼다.
-3. **무대 렌더**: `loadArt()`가 `./art/{n}.png`를 고정으로 읽는다. 언어별로 art 파일을 바꿔치기하거나 `loadArt()`의 경로를 언어 폴더로 고쳐 렌더한다. 12fps 1586프레임, **1편 25~30분**.
-   - 캡션·타이틀은 프레임에 없다. `make_video.py`가 나중에 굽는 것이라 프레임 자체는 무자막 원본이다.
-4. **브리지 5개**: 프레임에서 고정 구간을 잘라 1920×1080·24fps로 인코딩한다(한국어는 `bridges/`를 그대로 써도 된다).
-5. **전환 카드**: `python3 build_v2.py cards` — 문구는 `CARDS` 목록에서, 상단 `Day 24 · 소아 고열과 열성경련`과 하단 `자세한 칼럼은 댓글 참조`는 `_mk_card()` 안에서 바꾼다.
-6. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꾼다.
-7. **엔딩·합성**: `python3 build_v2.py endcard` → `python3 build_v2.py assemble`.
-8. **경량본**: 20MB를 넘으면 6.7의 재인코딩을 한다. 업로드 파일 3개는 `content/YYYY-MM-DD-01/video/hybrid/{ko,en,ja}/`로 복사해 회차 폴더에 남긴다.
+1. **회차 폴더**: `work/papercraft-day24/hybrid_v2/`를 복사해 `work/papercraft-day24/hybrid_{NN}/`로 만든다(NN = Day). `build_v2.py` 맨 위 `DEMO`(고정 원본 `downloads/2026-12-03-day24-papercraft-hybrid-demo.mp4`)·`BRIDGES`·`AUDIO`·`OUT`·`FONT` 상수와 `CARDS`·`SECTIONS` 표를 그날 것으로 바꾼다.
+2. **브리지 5개(처음 한 번만)**: `frames/film`에서 고정 구간을 잘라 1920×1080·24fps로 인코딩한다. 무대는 매일 같으므로 3D 렌더는 다시 하지 않는다. 브리지 자막을 넣으려면 그 언어 문장을 drawtext로 굽는다.
+3. **전환 카드**: `python3 build_v2.py cards` — 문구는 `CARDS` 목록에서, 상단 `Day 24 · 소아 고열과 열성경련`과 하단 `자세한 칼럼은 댓글 참조`는 `_mk_card()` 안에서 바꾼다.
+4. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꾼다.
+5. **엔딩·합성**: `python3 build_v2.py endcard` → `python3 build_v2.py assemble`.
+6. **경량본**: 20MB를 넘으면 6.7의 재인코딩을 한다. 업로드 파일 3개는 `content/YYYY-MM-DD-01/video/hybrid/{ko,en,ja}/`로 복사해 회차 폴더에 남긴다.
 
 ```bash
 cd work/papercraft-day24/hybrid_NN
-python3 build_v2.py bridges     # 데모/프레임에서 브리지 5개
+python3 build_v2.py bridges     # 한국어: 데모에서 자막 박힌 브리지 5개 (EN·JA는 6.3의 프레임 명령으로 따로 뽑는다)
 python3 build_v2.py cards
 for n in 1 2 3 4; do python3 build_v2.py sect $n; done
 python3 build_v2.py endcard
@@ -334,7 +331,7 @@ python3 build_v2.py assemble    # xfade 0.45 + 등출력 오디오 + -16 LUFS 2�
 
 | 바꿀 것 | 한국어 `잘.의.정.바` | 영어 `MedFact Check` | 일본어 `医療の真実チェック` |
 | :--- | :--- | :--- | :--- |
-| 브리지 | `bridges/` 그대로(한국어 자막·메모 박힘) | 무자막 프레임 + 영어 art 재렌더 + 영어 캡션 | 무자막 프레임 + 일본어 art 재렌더 + 일본어 캡션 |
+| 브리지 | `bridges/`(Day 24 한국어 자막) 대신 `frames/film`에서 다시 뽑는다 | `frames/film` + 영어 drawtext | `frames/film` + 일본어 drawtext |
 | 전환 카드 | `( 원인 ) ( 진단 ) ( 치료 ) ( 예방 · 주의 )` | `( CAUSE ) ( DIAGNOSIS ) ( TREATMENT ) ( PREVENTION )` | `( 原因 ) ( 診断 ) ( 治療 ) ( 予防・注意 )` |
 | 상단·하단 문구 | `잘.의.정.바` · `자세한 칼럼은 댓글 참조` | `MedFact Check` · `Full column in the comments` | `医療の真実チェック` · `詳しいコラムはコメント欄` |
 | 캐릭터 컷 테마 | `set_theme(title="잘못된 의료 정보 바로잡기")` | brand `MedFact Check`, footer `MedFact Check · Full column linked in the comments` | brand `医療の真実チェック`, footer `医療の真実チェック · 詳しいコラムはコメント欄` |
@@ -342,8 +339,9 @@ python3 build_v2.py assemble    # xfade 0.45 + 등출력 오디오 + -16 LUFS 2�
 | 응급·단위 | 119 · 섭씨 | **911 · 화씨(°F)** | **119 · 섭씨(°C)** |
 | 엔딩 | `잘.의.정.바였습니다` | `This was MedFact Check.` | `医療の真実チェックでした。` |
 
-- **주의**: `frames/film`은 자막이 없지만, 정류장에 팝업되는 메모(`art/memo1~4`)에는 **한국어가 그림으로 박혀 있다**. 영어·일본어판을 완전히 깨끗하게 만들려면 art를 그 언어로 바꿔 3D를 다시 렌더해야 한다(1편 25~30분).
-- 시간이 없을 때의 차선책: 브리지는 한국어 프레임을 그대로 쓰고(메모는 작고 초점 밖), 카드·캐릭터 컷·음성만 현지화한다. 이 경우 전달 메시지에 **"브리지 배경 한국어 메모 유지"**라고 적는다.
+- **확인된 사실**: `frames/film`에는 글자가 전혀 없다(정류장 표지도 숫자만). 씬은 `art/memo1~4`를 불러오기만 하고 그리지 않는다. 그래서 영어·일본어 브리지도 **3D 재렌더 없이** 같은 프레임에서 뽑아 자막만 그 언어로 구우면 된다.
+- 한국어 `bridges/`는 데모에서 잘라 **한국어 자막이 박혀 있으니** 영어·일본어에는 절대 쓰지 않는다.
+- 시간이 없을 때의 차선책: 브리지에 자막을 굽지 않고(설명은 캐릭터 컷이 한다) 카드·캐릭터 컷·음성만 현지화한다. 이 경우 전달 메시지에 **"브리지 자막 없음"**이라고 적는다.
 - 폰트: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf` 하나로 한·영·일이 모두 찍힌다(한자·가나 포함).
 
 ### 6.6 음성 (Typecast `ssfm-v31`)
@@ -502,7 +500,7 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 | 자막이 영상보다 김 | 마지막 큐 계산 오류 | `write_srt` 타임라인 재확인, 영상 길이와 비교 |
 | 영상이 2분 10초 미만 | 비트 부족 | 비트 18개 이상, 비트당 2줄 이내로 보강 |
 | 전환 카드가 1초도 안 보임 | 카드 클립이 1.95초보다 짧음 | 카드 1.95초 유지(디졸브 0.45×2 제외) |
-| 영어·일본어판에 한국어 메모가 보임 | `art/memo*`가 한국어 | 언어별 art로 3D 재렌더, 또는 차선책 명시 |
+| 영어·일본어판 브리지에 한국어 자막이 보임 | `bridges/`(한국어 클립)를 그대로 씀 | `frames/film`에서 다시 뽑아 그 언어 자막을 굽는다 |
 | 영상 경계에서 음량이 튐 | 단순 concat | `assemble`의 등출력 크로스페이드 사용 |
 | 최종 파일이 20MB 초과 | CRF16 마스터 | CRF29·1050k로 재인코딩 |
 | 영어·일본어에서 숫자 오독 | 현지 표기 미변환 | 911/119, 화씨/섭씨, 단위·기관명 현지화 |
