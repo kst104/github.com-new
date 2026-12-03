@@ -285,7 +285,7 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 | 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `bridges` `cards` `sect N` `endcard` `assemble` |
 | 조립 설명 | `work/papercraft-day24/hybrid_v2/README.md` | 세그먼트 타임코드·인수인계 메모 |
 | 한국어 브리지(참조) | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | Day 24 데모에서 잘라 **한국어 자막이 박힌** 클립. 모양 기준이며 새 회차는 `frames`에서 뽑는다 |
-| 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (12fps, 132.17초) | **글자가 전혀 없는 원본**. 브리지는 여기서 뽑는다(3D 재렌더 없음) |
+| 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (1280×720 · 12fps, 132.17초) | **글자가 전혀 없는 원본**. 브리지는 여기서 뽑는다(3D 재렌더 없음) |
 | 페이퍼크래프트 무대 | `work/papercraft-day24/scene.js` + `timeline.js` + `harness.js` + `lib/` | 고정 무대. 매일 그대로 쓴다 |
 | 3D 아트(참고) | `work/papercraft-day24/art/memo1~4.png`, `title.png`, `end.png` | 씬이 불러오기만 하고 화면에 그리지 않는다. 바꿀 필요 없음 |
 | 한국어 음성 | `work/papercraft-day24/audio/beat01~18.mp3` | Day 24 Typecast 캐시(다른 주제는 새로 합성) |
@@ -299,12 +299,15 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 ```bash
 cd work/papercraft-day24
 /workspace/.local/bin/ffmpeg -y -framerate 12 -start_number 415 \
-  -i frames/film/f%05d.jpg -t 4.5 \
-  -vf "fps=24,scale=1920:1080:flags=lanczos,setsar=1" \
-  -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p /tmp/bridge_b12.mp4
+  -i frames/film/f%05d.jpg -ss 34.6 -t 4.5 -i audio/paper.wav \
+  -filter_complex "[0:v]fps=24,scale=1920:1080:flags=lanczos,unsharp=5:5:0.35:5:5:0,format=yuv420p[v];[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=1.6,afade=t=in:st=0:d=0.2,afade=t=out:st=4.3:d=0.2[a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p \
+  -color_range tv -colorspace bt709 -c:a aac -b:a 192k -t 4.5 bridges_NN/bridge_b12.mp4
 ```
 
   `-start_number`로 시작 프레임을 정하고 `-t`로 길이를 준다. `-frames:v`를 쓰면 24fps 출력 기준으로 잘려 길이가 반이 된다.
+  프레임은 1280×720이라 1920×1080으로 올릴 때 참조본과 같이 `unsharp=5:5:0.35`를 준다(`make_video.py`와 동일).
+  **브리지에도 오디오 트랙을 반드시 넣는다** — `assemble`이 세그먼트마다 오디오를 읽으므로 무음 트랙이라도 없으면 합성에서 멈춘다. 위 예시는 `audio/paper.wav`를 앰비언스로 깔고 앞뒤 0.2초 페이드를 준 것이다.
 
 ### 6.4 하루 제작 순서 (새 주제로 한 회차)
 
