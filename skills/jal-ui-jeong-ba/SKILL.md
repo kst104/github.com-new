@@ -21,6 +21,52 @@ description: >-
 
 ---
 
+## 0. 처음 한 번 — 교차편집 자산 받기 (GitHub)
+
+페이퍼크래프트 무대·브리지·사이렌·표지·조립 스크립트는 저장소
+`kst104/github.com-new`의 **`assets/papercraft-day24/`**에 있다. 저장소 전체가 1GB에
+가까우니 **sparse checkout**으로 필요한 폴더만 받는다.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/kst104/github.com-new.git geongtae
+cd geongtae
+git sparse-checkout set assets/papercraft-day24 engine assets/characters assets/backgrounds
+```
+
+그 뒤로는 `cd geongtae && git pull --ff-only` 한 번이면 자산이 최신이 된다.
+
+```bash
+cd assets/papercraft-day24/hybrid_v2
+python3 build_v2.py info       # 경로·ffmpeg·폰트·무자막 원본 확인
+python3 build_v2.py signed ko  # (필요할 때만) 표지·사이렌 브리지 5개 재생성
+python3 build_v2.py cards      # 전환 카드 4장 (--lang en|ja)
+for n in 1 2 3 4; do python3 build_v2.py sect $n; done
+python3 build_v2.py endcard bridges_signed/ko
+python3 build_v2.py assemble bridges_signed/ko   # -> out/hybrid_ko.mp4
+```
+
+- 자세한 폴더 설명·문제 해결: `assets/papercraft-day24/README.md`
+- 세그먼트 타임코드·문구 바꾸는 법: `assets/papercraft-day24/hybrid_v2/README.md`
+- 완성 참조본: `assets/papercraft-day24/reference/day24-hybrid-v2-reference.mp4`
+  (2:13.75 · 15.2MB · -16.1 LUFS). 위 명령으로 다시 만들어도 같은 길이·음량이 나온다.
+
+### 경로 대응표 (피클 작업 폴더 ↔ GitHub 클론)
+
+| 자산 | GitHub 클론 기준 | 피클 작업 폴더 기준 |
+| :--- | :--- | :--- |
+| 자산 루트 | `assets/papercraft-day24/` | `work/papercraft-day24/` |
+| 조립 스크립트·생성기 | `…/hybrid_v2/{build_v2.py,signs.py}` | `…/hybrid_v2/` |
+| 표준 브리지(3개 언어) | `…/bridges_signed/{ko,en,ja}/` | `…/hybrid_v2/bridges_signed/{ko,en,ja}/` |
+| 무자막 원본 | `…/film/film_nosub_1280x720_12fps.mp4` | `…/frames/film/f00000~f01585.jpg` |
+| 사이렌·앰비언스 | `…/audio/{siren.wav,paper.wav}` | 같은 경로 |
+| 무대·아트 | `…/{scene.js,timeline.js,harness.js,lib,art}` | 같은 경로 |
+| 사이렌 생성기 | `…/tools/make_siren.py` | 같은 경로 |
+
+> 아래 §6·§11의 `work/papercraft-day24/...`는 피클 작업 폴더 기준 표기다.
+> 오르카릴스는 같은 파일을 `assets/papercraft-day24/...`에서 찾는다.
+
+---
+
 ## 1. 이 스킬의 경계 (가장 중요)
 
 | 하는 일 | 하지 않는 일 |
@@ -295,6 +341,9 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 
 ### 6.3 재사용 자산 (경로 고정)
 
+> GitHub 클론 경로는 **`assets/papercraft-day24/…`**다(§0 대응표). 아래 표는 피클 작업
+> 폴더 기준이며 파일 이름·하위 구조는 같다.
+
 | 자산 | 경로 | 쓰임 |
 | :--- | :--- | :--- |
 | 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `signed` `bridges` `cards` `sect N` `endcard` `assemble` |
@@ -333,7 +382,8 @@ cd work/papercraft-day24
 얹는다. 생성 스크립트는 `work/papercraft-day24/hybrid_v2/signs.py`이고 진입점은 `signed` 명령이다.
 
 ```bash
-cd work/papercraft-day24/hybrid_v2
+# 오르카릴스(GitHub 클론)                       # 피클 작업 폴더
+cd assets/papercraft-day24/hybrid_v2           # cd work/papercraft-day24/hybrid_v2
 python3 build_v2.py signed ko     # -> bridges_signed/ko/bridge_{op,b12,b23,b34,end}.mp4
 python3 build_v2.py signed en
 python3 build_v2.py signed ja
@@ -378,20 +428,24 @@ python3 build_v2.py assemble bridges_signed/ko   # 표지·사이렌 브리지�
 
 ### 6.5 하루 제작 순서 (새 주제로 한 회차)
 
-1. **회차 폴더**: `work/papercraft-day24/hybrid_v2/`를 복사해 `work/papercraft-day24/hybrid_{NN}/`로 만든다(NN = Day). `build_v2.py` 맨 위 `DEMO`(고정 원본 `downloads/2026-12-03-day24-papercraft-hybrid-demo.mp4`)·`BRIDGES`(그날 브리지 폴더, 예 `work/papercraft-day24/bridges_NN`)·`AUDIO`·`OUT`·`FONT` 상수와 `CARDS`·`SECTIONS` 표를 그날 것으로 바꾼다. 표지·사이렌 브리지는 `signed`가 회차 폴더 안 `bridges_signed/{lang}/`에 만든다(경로 상수 바꿀 필요 없음).
-2. **브리지 5개**: `python3 build_v2.py signed ko`(그날 언어별로 `en`·`ja`) — `frames/film`의 고정 구간에서 뽑아 **정거장 표지와 사이렌을 자동으로 얹는다(§6.4)**. 3D 렌더는 없다. 엔딩(`endcard`)과 합성(`assemble`)은 이 폴더의 `bridge_end.mp4`를 읽으므로 반드시 새로 뽑은 것을 쓴다(GitHub 기준 경로는 `bridges_signed/{lang}/`).
-3. **전환 카드**: `python3 build_v2.py cards` — 문구는 `CARDS` 목록에서, 상단 `Day 24 · 소아 고열과 열성경련`과 하단 `자세한 칼럼은 댓글 참조`는 `_mk_card()` 안에서 바꾼다.
-4. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꾼다.
-5. **엔딩·합성**: `python3 build_v2.py endcard` → `python3 build_v2.py assemble bridges_signed/ko`(언어별로 그 브리지 폴더를 넘긴다).
+1. **회차 폴더**: `hybrid_v2/`를 복사해 `hybrid_{NN}/`(NN = Day)로 만든다. `build_v2.py` 상단의 `CARDS`·`SECTIONS`와 `cards.json`을 그날 것으로 바꾼다.
+
+   - 경로 상수는 더 이상 `build_v2.py`에 없다 — `papercraft_cfg.py`가 저장소 안에서 자동으로 찾는다(필요하면 `FFMPEG`·`PAPERCRAFT_FONT`·`PAPERCRAFT_ENGINE`·`PAPERCRAFT_OUT` 환경변수).
+   - 카드·엔딩 문구는 **`cards.json`에 넣는 것을 권장**한다(코드 수정 없이 `--lang ko|en|ja`). 상단 `Day NN · 주제`는 `header`, 하단 `자세한 칼럼은 댓글 참조`·`잘.의.정.바`·`정류장 N`은 `build_v2.py`의 `LABELS`가 언어별로 자동 처리한다.
+   - 표지·사이렌 브리지는 `signed`가 폴더 안 `bridges_signed/{lang}/`에 만든다(경로 상수 바꿀 필요 없음).
+2. **브리지 5개**: `python3 build_v2.py signed ko`(그날 언어별로 `en`·`ja`) — 무자막 원본의 고정 구간에서 뽑아 **정거장 표지와 사이렌을 자동으로 얹는다(§6.4)**. 3D 렌더는 없다. 표준 브리지는 저장소 `bridges_signed/`에 이미 있으니 정거장 시각이나 표지 문구를 바꿀 때만 다시 뽑는다. 엔딩(`endcard`)과 합성(`assemble`)은 `bridges_signed/{lang}/bridge_end.mp4`를 읽는다.
+3. **전환 카드**: `python3 build_v2.py cards [--spec cards.json] [--lang ko|en|ja]` — 문구는 `cards.json`(없으면 `CARDS`), 상단 `Day 24 · 소아 고열과 열성경련`은 `cards.json`의 `header`.
+4. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꿔다.
+5. **엔딩·합성**: `python3 build_v2.py endcard bridges_signed/ko` → `python3 build_v2.py assemble bridges_signed/ko`(언어별로 그 브리지 폴더를 넘긴다). 결과는 `out/hybrid_{lang}.mp4`.
 6. **경량본**: 20MB를 넘으면 6.8의 재인코딩을 한다. 업로드 파일 3개는 `content/YYYY-MM-DD-01/video/hybrid/{ko,en,ja}/`로 복사해 회차 폴더에 남긴다.
 
 ```bash
-cd work/papercraft-day24/hybrid_NN
-# 1) 브리지 5개(표지+사이렌) — 언어별로
+cd assets/papercraft-day24/hybrid_NN     # (피클 작업 폴더: work/papercraft-day24/hybrid_NN)
+# 1) 브리지 5개(표지+사이렌) — 언어별로, 필요할 때만
 python3 build_v2.py signed ko
-python3 build_v2.py cards
+python3 build_v2.py cards --lang ko
 for n in 1 2 3 4; do python3 build_v2.py sect $n; done
-python3 build_v2.py endcard
+python3 build_v2.py endcard bridges_signed/ko
 python3 build_v2.py assemble bridges_signed/ko   # xfade 0.45 + 등출력 오디오 + -16 LUFS 2패스
 ```
 
@@ -413,10 +467,10 @@ python3 build_v2.py assemble bridges_signed/ko   # xfade 0.45 + 등출력 오디
 | 응급·단위 | 119 · 섭씨 | **911 · 화씨(°F)** | **119 · 섭씨(°C)** |
 | 엔딩 | `잘.의.정.바였습니다` | `This was MedFact Check.` | `医療の真実チェックでした。` |
 
-- **확인된 사실**: `frames/film`에는 글자가 전혀 없다(정류장 표지도 숫자만). 씬은 `art/memo1~4`를 불러오기만 하고 그리지 않는다. 그래서 영어·일본어 브리지도 **3D 재렌더 없이** 같은 프레임에서 뽑아 자막만 그 언어로 구우면 된다.
-- 한국어 `bridges/`는 데모에서 잘라 **한국어 자막이 박혀 있으니** 영어·일본어에는 절대 쓰지 않는다.
+- **확인된 사실**: 무자막 원본에는 글자가 전혀 없다(정류장 표지도 숫자만). 씬은 `art/memo1~4`를 불러오기만 하고 그리지 않는다. 그래서 영어·일본어 브리지도 **3D 재렌더 없이** 같은 프레임에서 뽑아 자막만 그 언어로 구우면 된다.
+- 한국어 `bridges/`는 데모에서 잘라 **한국어 자막이 박혀 있으니** 영어·일본어에는 절대 쓰지 않는다. 표준은 `bridges_signed/{ko,en,ja}/`를 그대로 쓰는 것이다(언어별 표지가 이미 구워져 있다).
 - 시간이 없을 때의 차선책: 브리지에 자막을 굽지 않고(설명은 캐릭터 컷이 한다) 카드·캐릭터 컷·음성만 현지화한다. 이 경우 전달 메시지에 **"브리지 자막 없음"**이라고 적는다.
-- 폰트: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf` 하나로 한·영·일이 모두 찍힌다(한자·가나 포함).
+- 폰트: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf` 하나로 한·영·일이 모두 찍힌다(한자·가나 포함). 다른 환경에서는 `PAPERCRAFT_FONT`에 Noto Sans CJK 경로를 넘긴다(`papercraft_cfg.py`·`engine/paperdoll_video_engine.py`가 자동으로 찾기도 한다).
 
 ### 6.7 음성 (Typecast `ssfm-v31`)
 
@@ -591,30 +645,42 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 
 ## 11. 참고 문서·자산 경로
 
-| 용도 | 경로 |
-| :--- | :--- |
-| 교차편집 조립 스크립트·설명 | `work/papercraft-day24/hybrid_v2/build_v2.py`, `README.md` |
-| 정거장 표지·사이렌 생성기 | `work/papercraft-day24/hybrid_v2/signs.py` · `work/papercraft-day24/tools/make_siren.py` |
-| 사이렌·앰비언스 음원 | `work/papercraft-day24/audio/siren.wav`, `audio/paper.wav` |
-| 교차편집 무대·아트·브리지·프레임 | `work/papercraft-day24/{scene.js,timeline.js,art,bridges,frames/film}` |
-| 교차편집 참조본 | `downloads/2026-12-03-day24-papercraft-hybrid-v2.mp4` |
-| 16:9 모션그래픽 제작 가이드(이전 형식) | `docs/MOTION_GRAPHICS_16X9_GUIDE.md` |
-| 제작 인수인계 규격서(캐릭터·블로그·쇼츠 전반) | `docs/잘의정바_올주선이_제작_인수인계_규격서.md` |
-| Typecast 사용법·보이스 | `TYPECAST_GUIDE.md`, `assets/characters/voices.json` |
-| 3단 레이아웃(9:16 쇼츠 기본값) | `docs/07_잘의정바_3단_레이아웃_규격.md` |
-| 모션 엔진 | `engine/paperdoll_long_16x9.py` |
-| 음성·립싱크·자막 유틸 | `engine/paperdoll_video_engine.py` |
-| 배경 | `assets/backgrounds/clinic_bg_4x3.png` (+ `_선명원본.png`) |
-| 캐릭터 | `assets/characters/*_transparent.png` |
-| 삽화 합성 | `scripts/make_paperdoll_illustration.py` |
-| Day 26 예시(이전 모션그래픽) | `content/2026-12-03-01/` |
-| 교차편집 참조 폴더(복사해 시작) | `work/papercraft-day24/hybrid_v2/` |
-| 기획표 | `docs/03_연말_한파_응급케어_2차_2주_기획표.md` |
+> **오르카릴스는 GitHub 클론 기준 경로를 쓴다**(§0). 아래 "피클 작업 폴더" 열은 피클 환경 기준이다.
+
+| 용도 | GitHub 클론 | 피클 작업 폴더 |
+| :--- | :--- | :--- |
+| 교차편집 자산 안내 | `assets/papercraft-day24/README.md` | — |
+| 조립 스크립트·설명 | `assets/papercraft-day24/hybrid_v2/{build_v2.py,signs.py,README.md}` | `work/papercraft-day24/hybrid_v2/` |
+| 경로·폰트·ffmpeg 탐색 | `assets/papercraft-day24/hybrid_v2/papercraft_cfg.py` | 같음 |
+| 회차 카드·엔딩 문구 | `assets/papercraft-day24/hybrid_v2/cards.json` | 같음 |
+| 사이렌 생성기 | `assets/papercraft-day24/tools/make_siren.py` | `work/papercraft-day24/tools/make_siren.py` |
+| 사이렌·앰비언스 | `assets/papercraft-day24/audio/{siren.wav,paper.wav}` | 같음 |
+| 표준 브리지 3개 언어 | `assets/papercraft-day24/bridges_signed/` | `work/papercraft-day24/hybrid_v2/bridges_signed/` |
+| 무자막 원본 | `assets/papercraft-day24/film/film_nosub_1280x720_12fps.mp4` | `work/papercraft-day24/frames/film/` |
+| 무대·아트 | `assets/papercraft-day24/{scene.js,timeline.js,harness.js,lib,art}` | 같음 |
+| 완성 참조본 | `assets/papercraft-day24/reference/day24-hybrid-v2-reference.mp4` | `downloads/2026-12-03-day24-papercraft-hybrid-v2.mp4` |
+| 표지·사이렌 미리보기 | `assets/papercraft-day24/reference/stop-sign-siren-preview.{mp4,png}` | `downloads/2026-12-04-stop-sign-siren-preview.{mp4,png}` |
+| 모션 엔진 | `engine/paperdoll_long_16x9.py` | `work/content-automation-engine/engine/paperdoll_long_16x9.py` |
+| 음성·립싱크·자막 유틸 | `engine/paperdoll_video_engine.py` | 같음 |
+| Typecast 보이스 | `assets/characters/voices.json` | 같음 |
+| 배경 | `assets/backgrounds/clinic_bg_4x3_선명원본.png` | 같음 |
+| 캐릭터 | `assets/characters/*_transparent.png` | 같음 |
+| 16:9 모션그래픽 가이드(이전 형식) | `docs/MOTION_GRAPHICS_16X9_GUIDE.md` | 같음 |
+| 제작 인수인계 규격서 | `docs/잘의정바_올주선이_제작_인수인계_규격서.md` | 같음 |
+| 3단 레이아웃(9:16 쇼츠) | `docs/07_잘의정바_3단_레이아웃_규격.md` | 같음 |
+| 삽화 합성 | `scripts/make_paperdoll_illustration.py` | 같음 |
+| 기획표 | `docs/03_연말_한파_응급케어_2차_2주_기획표.md` | 같음 |
 
 ---
 
 ## 12. 변경 이력
 
+- **2026-12-04 (자산 GitHub 연결)**: 교차편집 자산을 저장소 `assets/papercraft-day24/`에
+  올리고 오르카릴스가 `git clone`/`git pull` 한 번으로 쓰게 했다. §0(클론 명령·경로 대응표),
+  §6.3·§6.5·§6.6·§11 반영. 무자막 원본은 JPG 1,586장(301MB) 대신 `film/film_nosub_1280x720_12fps.mp4`
+  (47MB)를 쓰고, `signs.py`가 JPG 시퀀스가 있으면 그쪽을 먼저 쓰게 했다(프레임 수·시작 프레임 동일).
+  카드·엔딩 문구는 `cards.json` + `--lang ko|en|ja`로 코드 수정 없이 바꿈. 경로·폰트·ffmpeg는
+  `papercraft_cfg.py`가 찾고 `FFMPEG`·`PAPERCRAFT_FONT`로 덮어쓴다.
 - **2026-12-04 (표지·사이렌)**: 승태 님 지시로 브리지에 ① 정거장 표지 판(우상단,
   `정거장 N · 원인/진단/치료/예방·주의`, 페이드 인 → 도착 강조) ② 주행 삐요삐요 사이렌
   (`audio/siren.wav`, -23 LUFS, 정차 시 페이드아웃) ③ `주행 → 정차 → 1초 글씨 전환 카드

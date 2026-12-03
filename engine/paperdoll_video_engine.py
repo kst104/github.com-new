@@ -34,7 +34,17 @@ BG_DIR = ASSETS / "backgrounds"
 BG_9X16 = BG_DIR / "clinic_bg_9x16.png"          # 잘.의.정.바 기본(대형병원 3D 조감도)
 STOCK_BG_9X16 = BG_DIR / "stock_bg_9x16.png"      # 올.주.선.이 기본(주식시장 차트 칠판)
 VOICES_JSON = CHARS / "voices.json"
-FONT_REG = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
+FONT_REG = os.environ.get("PAPERCRAFT_FONT") or "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
+if not os.path.exists(FONT_REG):  # 다른 환경(오르카릴스·맥·윈도)에서도 돌도록 흔한 Noto CJK를 찾는다
+    for _cand in ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                  "/usr/share/fonts/opentype/noto/NotoSansCJKkr-Regular.otf",
+                  "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+                  "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                  "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+                  "C:/Windows/Fonts/malgun.ttf"):
+        if os.path.exists(_cand):
+            FONT_REG = _cand
+            break
 
 W, H = 1080, 1920
 FPS = 24
@@ -168,7 +178,7 @@ def typecast_tts(text: str, out_path: Path, cfg: dict):
         "voice_id": cfg["voice_id"],
         "text": text,
         "model": cfg.get("model", "ssfm-v31"),
-        "language": "kor",
+        "language": cfg.get("language", "kor"),
         "emotion_preset": cfg.get("emotion_preset", "normal"),
         "emotion_intensity": cfg.get("emotion_intensity", 1.0),
         "audio_tempo": cfg.get("audio_tempo", 1.0),
@@ -227,7 +237,8 @@ def synthesize(beats: list[dict], temp_dir: Path, voices: dict, engine: str = "t
         pass
     elif engine == "typecast":
         for i, b in enumerate(beats, 1):
-            cfg = voices[b["speaker"]]["typecast"]
+            # 비트에 voice_cfg가 있으면 그것을 쓴다(영어 더빙 등 다른 언어·보이스).
+            cfg = b.get("voice_cfg") or voices[b["speaker"]]["typecast"]
             typecast_tts(b["text"], temp_dir / f"beat_{i:02d}.wav", cfg)
             print(f"  typecast {i:02d} {b['speaker']} ok")
     else:
@@ -392,24 +403,29 @@ def draw_subscribe(img: Image.Image):
 
 
 def draw_memo(lines: list[str], width: int = 386, x: int = 34, y: int = 496):
-    """닥터 온 설명에 붙는 노란 인포그래픽 메모지(첫 줄은 굵게)."""
+    """닥터 온 설명에 붙는 노란 인포그래픽 메모지(첫 줄은 굵게).
+
+    줄이 길어 감싸인 경우 이어지는 줄은 점 없이 들여쓰기만 한다(영어 대사 대응).
+    """
     head_f, body_f = font(34), font(28)
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     wrapped = []
     for i, ln in enumerate(lines):
         f = head_f if i == 0 else body_f
         cur = ""
+        first = True
         for word in ln.split(" "):
             trial = (cur + " " + word).strip()
             if tmp.textlength(trial, font=f) <= width - 76 or not cur:
                 cur = trial
             else:
-                wrapped.append((i == 0, cur))
+                wrapped.append((i == 0, first, cur))
+                first = False
                 cur = word
         if cur:
-            wrapped.append((i == 0, cur))
+            wrapped.append((i == 0, first, cur))
     line_h = 52 if True else 46
-    height = 40 + sum(54 if h else 44 for h, _ in wrapped) + 20
+    height = 40 + sum(54 if h else 44 for h, _, _ in wrapped) + 20
     note = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     grad = Image.new("RGBA", (width, height))
     gd = ImageDraw.Draw(grad)
@@ -426,12 +442,13 @@ def draw_memo(lines: list[str], width: int = 386, x: int = 34, y: int = 496):
     d.polygon([(width - 46, height - 1), (width - 1, height - 46), (width - 1, height - 1)],
               fill=(246, 205, 84, 255))
     cy = 28
-    for is_head, txt in wrapped:
+    for is_head, first, txt in wrapped:
         if is_head:
             bold_text(d, (38, cy), txt, head_f, (58, 38, 8, 255), weight=1)
             cy += 54
         else:
-            d.ellipse([42, cy + 15, 50, cy + 23], fill=(120, 84, 20, 255))
+            if first:
+                d.ellipse([42, cy + 15, 50, cy + 23], fill=(120, 84, 20, 255))
             d.text((62, cy), txt, font=body_f, fill=(46, 38, 26, 255))
             cy += 44
     # 마스킹 테이프
@@ -561,7 +578,7 @@ def build_base(beat: dict, keyword: str, topic_keyword: str) -> Image.Image:
     if beat.get("panel"):
         draw_content_panel(base, beat["panel"])
     if beat.get("memo"):
-        memo = draw_memo(beat["memo"])
+        memo = draw_memo(beat["memo"], width=beat.get("memo_width", 386))
         base.alpha_composite(memo, (34, 500))
     # 키워드 칩은 render_frames가 프레임마다 슬라이드 애니메이션으로 그린다(여기서는 그리지 않음).
     if beat.get("badge"):
