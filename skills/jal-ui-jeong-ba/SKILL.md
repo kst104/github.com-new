@@ -284,7 +284,7 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 | :--- | :--- | :--- |
 | 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `bridges` `cards` `sect N` `endcard` `assemble` |
 | 조립 설명 | `work/papercraft-day24/hybrid_v2/README.md` | 세그먼트 타임코드·인수인계 메모 |
-| 한국어 브리지 | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | Day 24 데모에서 잘라 **한국어 자막이 박힌** 클립. 다른 언어에는 쓰지 않는다 |
+| 한국어 브리지(참조) | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | Day 24 데모에서 잘라 **한국어 자막이 박힌** 클립. 모양 기준이며 새 회차는 `frames`에서 뽑는다 |
 | 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (12fps, 132.17초) | **글자가 전혀 없는 원본**. 브리지는 여기서 뽑는다(3D 재렌더 없음) |
 | 페이퍼크래프트 무대 | `work/papercraft-day24/scene.js` + `timeline.js` + `harness.js` + `lib/` | 고정 무대. 매일 그대로 쓴다 |
 | 3D 아트(참고) | `work/papercraft-day24/art/memo1~4.png`, `title.png`, `end.png` | 씬이 불러오기만 하고 화면에 그리지 않는다. 바꿀 필요 없음 |
@@ -308,8 +308,8 @@ cd work/papercraft-day24
 
 ### 6.4 하루 제작 순서 (새 주제로 한 회차)
 
-1. **회차 폴더**: `work/papercraft-day24/hybrid_v2/`를 복사해 `work/papercraft-day24/hybrid_{NN}/`로 만든다(NN = Day). `build_v2.py` 맨 위 `DEMO`(고정 원본 `downloads/2026-12-03-day24-papercraft-hybrid-demo.mp4`)·`BRIDGES`·`AUDIO`·`OUT`·`FONT` 상수와 `CARDS`·`SECTIONS` 표를 그날 것으로 바꾼다.
-2. **브리지 5개(처음 한 번만)**: `frames/film`에서 고정 구간을 잘라 1920×1080·24fps로 인코딩한다. 무대는 매일 같으므로 3D 렌더는 다시 하지 않는다. 브리지 자막을 넣으려면 그 언어 문장을 drawtext로 굽는다.
+1. **회차 폴더**: `work/papercraft-day24/hybrid_v2/`를 복사해 `work/papercraft-day24/hybrid_{NN}/`로 만든다(NN = Day). `build_v2.py` 맨 위 `DEMO`(고정 원본 `downloads/2026-12-03-day24-papercraft-hybrid-demo.mp4`)·`BRIDGES`(그날 브리지 폴더, 예 `work/papercraft-day24/bridges_NN`)·`AUDIO`·`OUT`·`FONT` 상수와 `CARDS`·`SECTIONS` 표를 그날 것으로 바꾼다.
+2. **브리지 5개**: `frames/film`의 고정 구간(6.3)을 잘라 회차마다 뽑아 `BRIDGES` 폴더에 둔다(1분). 3D 렌더는 없다. 자막을 넣으려면 그날 그 언어 문장을 drawtext로 굽는다(없어도 된다). 엔딩(`endcard`)과 합성(`assemble`)은 이 폴더의 `bridge_end.mp4`를 읽으므로 반드시 새로 뽑은 것을 쓴다.
 3. **전환 카드**: `python3 build_v2.py cards` — 문구는 `CARDS` 목록에서, 상단 `Day 24 · 소아 고열과 열성경련`과 하단 `자세한 칼럼은 댓글 참조`는 `_mk_card()` 안에서 바꾼다.
 4. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꾼다.
 5. **엔딩·합성**: `python3 build_v2.py endcard` → `python3 build_v2.py assemble`.
@@ -317,12 +317,14 @@ cd work/papercraft-day24
 
 ```bash
 cd work/papercraft-day24/hybrid_NN
-python3 build_v2.py bridges     # 한국어: 데모에서 자막 박힌 브리지 5개 (EN·JA는 6.3의 프레임 명령으로 따로 뽑는다)
+# 1) 브리지 5개: 6.3의 ffmpeg 명령을 구간(op/b12/b23/b34/end)별로 반복
 python3 build_v2.py cards
 for n in 1 2 3 4; do python3 build_v2.py sect $n; done
 python3 build_v2.py endcard
 python3 build_v2.py assemble    # xfade 0.45 + 등출력 오디오 + -16 LUFS 2패스
 ```
+
+- `build_v2.py bridges`는 Day 24 데모에서 **한국어 자막이 박힌** 참조 클립을 다시 만드는 명령이다(참조 재현용). 새 회차·다른 언어는 6.3의 프레임 명령으로 뽑는다.
 
 - `assemble`은 `video_merged.mp4` → `audio_final.wav` → `OUT`(최종 MP4) 순으로 만든다. 실행 로그의 `segments:` 목록이 그날의 세그먼트 길이이므로 `times.md`에 옮겨 적어 전달한다.
 - 섹션 렌더는 Typecast 캐시(`audio/beat*.mp3`)를 재사용하므로, 같은 음성이면 몇 번을 다시 렌더해도 타이밍이 같다.
@@ -331,7 +333,7 @@ python3 build_v2.py assemble    # xfade 0.45 + 등출력 오디오 + -16 LUFS 2�
 
 | 바꿀 것 | 한국어 `잘.의.정.바` | 영어 `MedFact Check` | 일본어 `医療の真実チェック` |
 | :--- | :--- | :--- | :--- |
-| 브리지 | `bridges/`(Day 24 한국어 자막) 대신 `frames/film`에서 다시 뽑는다 | `frames/film` + 영어 drawtext | `frames/film` + 일본어 drawtext |
+| 브리지 | `frames/film` + 한국어 drawtext(자막은 생략 가능) | `frames/film` + 영어 drawtext | `frames/film` + 일본어 drawtext |
 | 전환 카드 | `( 원인 ) ( 진단 ) ( 치료 ) ( 예방 · 주의 )` | `( CAUSE ) ( DIAGNOSIS ) ( TREATMENT ) ( PREVENTION )` | `( 原因 ) ( 診断 ) ( 治療 ) ( 予防・注意 )` |
 | 상단·하단 문구 | `잘.의.정.바` · `자세한 칼럼은 댓글 참조` | `MedFact Check` · `Full column in the comments` | `医療の真実チェック` · `詳しいコラムはコメント欄` |
 | 캐릭터 컷 테마 | `set_theme(title="잘못된 의료 정보 바로잡기")` | brand `MedFact Check`, footer `MedFact Check · Full column linked in the comments` | brand `医療の真実チェック`, footer `医療の真実チェック · 詳しいコラムはコメント欄` |
