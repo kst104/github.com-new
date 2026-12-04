@@ -5,7 +5,8 @@ description: >-
   (대중용·임상) 원고·삽화 6장·pub.html/clin.html·#blog 붙여넣기 세트와, 한·미·일
   3채널(잘.의.정.바·MedFact Check·医療の真実チェック) 표준 교차편집 영상 3편
   (페이퍼크래프트 4정류장 구급차 + 캐릭터 설명, 16:9 1920×1080 24fps, 약 2분 15초,
-  20MB 이하, 정거장마다 상단 표지 판 + 주행 삐요삐요 사이렌)·16:9 커스텀 썸네일을
+  20MB 이하, 정거장마다 상단 표지 판 + 주행 삐요삐요 사이렌, 무대는 24fps·저각도
+  37°/34°·피사체 1.5배 마스터)·16:9 커스텀 썸네일을
   매일 오전 06:00(KST)까지 만들어 슬랙 #reels에 전달한다. 출판·유튜브 업로드는
   피클 겅태가 전담하며, 영상도 승태 님 컨펌 후에만 올린다. 오르카릴스 에이전트가
   이 파일 하나로 실행한다.
@@ -23,47 +24,57 @@ description: >-
 
 ## 0. 처음 한 번 — 교차편집 자산 받기 (GitHub)
 
-페이퍼크래프트 무대·브리지·사이렌·표지·조립 스크립트는 저장소
-`kst104/github.com-new`의 **`assets/papercraft-day24/`**에 있다. 저장소 전체가 1GB에
-가까우니 **sparse checkout**으로 필요한 폴더만 받는다.
+교차편집 자산은 저장소 `kst104/github.com-new`의 두 폴더에 있다.
+
+- **`assets/papercraft-v2-24fps/`** — **기본 무대(2026-12-04 확정)**. 24fps 원본 프레임으로 만든
+  저각도(피치 37°, 정차 34°)·피사체 1.5배·1920×1080 무자막 마스터 클립 5개(`master/`)와
+  표지·사이렌을 얹는 `signs_v2.py`, `siren.wav`, 다시 렌더할 때 쓰는 `scene.js`·`timeline.js`·`harness.js`·`lib/`.
+- **`assets/papercraft-day24/`** — 조립 스크립트(`hybrid_v2/build_v2.py`), 전환 카드, 캐릭터 컷·음성,
+  앰비언스, 표지 미리보기. 브리지 5개만 위 v2 마스터에서 뽑아 넘긴다.
+
+저장소 전체가 1GB에 가까우니 **sparse checkout**으로 필요한 폴더만 받는다.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/kst104/github.com-new.git geongtae
 cd geongtae
-git sparse-checkout set assets/papercraft-day24 engine assets/characters assets/backgrounds
+git sparse-checkout set assets/papercraft-v2-24fps assets/papercraft-day24 engine assets/characters assets/backgrounds
 ```
 
 그 뒤로는 `cd geongtae && git pull --ff-only` 한 번이면 자산이 최신이 된다.
 
 ```bash
-cd assets/papercraft-day24/hybrid_v2
-python3 build_v2.py info       # 경로·ffmpeg·폰트·무자막 원본 확인
-python3 build_v2.py signed ko  # (필요할 때만) 표지·사이렌 브리지 5개 재생성
+cd assets/papercraft-v2-24fps
+python3 signs_v2.py ko         # 표지·사이렌 브리지 5개 (같은 마스터로 en·ja도)
+
+cd ../papercraft-day24/hybrid_v2
 python3 build_v2.py cards      # 전환 카드 4장 (--lang en|ja)
 for n in 1 2 3 4; do python3 build_v2.py sect $n; done
-python3 build_v2.py endcard bridges_signed/ko
-python3 build_v2.py assemble bridges_signed/ko   # -> out/hybrid_ko.mp4
+python3 build_v2.py endcard ../../papercraft-v2-24fps/bridges/ko
+python3 build_v2.py assemble ../../papercraft-v2-24fps/bridges/ko   # -> out/hybrid_ko.mp4
 ```
 
-- 자세한 폴더 설명·문제 해결: `assets/papercraft-day24/README.md`
+- 자산 설명·문제 해결: `assets/papercraft-v2-24fps/README.md`(마스터·카메라·검수), `assets/papercraft-day24/README.md`(조립)
 - 세그먼트 타임코드·문구 바꾸는 법: `assets/papercraft-day24/hybrid_v2/README.md`
-- 완성 참조본: `assets/papercraft-day24/reference/day24-hybrid-v2-reference.mp4`
-  (2:13.75 · 15.2MB · -16.1 LUFS). 위 명령으로 다시 만들어도 같은 길이·음량이 나온다.
+- 완성 참조본: `assets/papercraft-day24/reference/day24-hybrid-v2-reference.mp4`(2:13.75 · 15.2MB · -16.1 LUFS)
+  와 **24fps 저각도 실험판** `downloads/2026-12-04-day27-kr-24fps-lowangle-exp.mp4`(Day 27 · 17.3MB · 24fps).
+  새 마스터의 화면 기준은 실험판이다
 
 ### 경로 대응표 (피클 작업 폴더 ↔ GitHub 클론)
 
 | 자산 | GitHub 클론 기준 | 피클 작업 폴더 기준 |
 | :--- | :--- | :--- |
-| 자산 루트 | `assets/papercraft-day24/` | `work/papercraft-day24/` |
-| 조립 스크립트·생성기 | `…/hybrid_v2/{build_v2.py,signs.py}` | `…/hybrid_v2/` |
-| 표준 브리지(3개 언어) | `…/bridges_signed/{ko,en,ja}/` | `…/hybrid_v2/bridges_signed/{ko,en,ja}/` |
-| 무자막 원본 | `…/film/film_nosub_1280x720_12fps.mp4` | `…/frames/film/f00000~f01585.jpg` |
-| 사이렌·앰비언스 | `…/audio/{siren.wav,paper.wav}` | 같은 경로 |
-| 무대·아트 | `…/{scene.js,timeline.js,harness.js,lib,art}` | 같은 경로 |
-| 사이렌 생성기 | `…/tools/make_siren.py` | 같은 경로 |
+| **기본 마스터 루트** | `assets/papercraft-v2-24fps/` | `work/papercraft-v2-24fps/` |
+| 무자막 마스터 클립 5개 | `assets/papercraft-v2-24fps/master/bridge_*.mp4` | `work/papercraft-v2-24fps/master/` |
+| 표지·사이렌 생성기(v2) | `assets/papercraft-v2-24fps/signs_v2.py` (+ `signs.py`) | `work/papercraft-v2-24fps/pkg/` |
+| 언어별 브리지 산출 | `assets/papercraft-v2-24fps/bridges/{ko,en,ja}/` (실행하면 생김) | `work/papercraft-v2-24fps/pkg/bridges/{ko,en,ja}/` |
+| 사이렌 | `assets/papercraft-v2-24fps/siren.wav` | `work/papercraft-v2-24fps/audio/siren.wav` |
+| 조립 스크립트·카드·음성 | `assets/papercraft-day24/hybrid_v2/` | `work/papercraft-day24/hybrid_v2/` |
+| 앰비언스 | `assets/papercraft-day24/audio/paper.wav` | 같은 경로 |
+| 무대(다시 렌더할 때만) | `assets/papercraft-v2-24fps/{scene.js,timeline.js,harness.js,lib}` | `work/papercraft-v2-24fps/` |
+| 3D 아트·참조본 | `assets/papercraft-day24/{art,reference}` | 같은 경로 |
 
-> 아래 §6·§11의 `work/papercraft-day24/...`는 피클 작업 폴더 기준 표기다.
-> 오르카릴스는 같은 파일을 `assets/papercraft-day24/...`에서 찾는다.
+> 아래 §6·§11의 `work/papercraft-...`는 피클 작업 폴더 기준 표기다.
+> 오르카릴스는 같은 파일을 `assets/...`에서 찾는다.
 
 ---
 
@@ -293,6 +304,7 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 즉 **정거장 표지 → (정차) → 글씨 전환 → 해설** 순서다. 카드가 먼저 나오고 표지가 따라오면 안 된다.
 
 - 참조본: `downloads/2026-12-03-day24-papercraft-hybrid-v2.mp4` (1920×1080·24fps·**2분 13.75초**·15.2MB·-16.1 LUFS)
+- **무대 기준(2026-12-04 확정)**: `downloads/2026-12-04-day27-kr-24fps-lowangle-exp.mp4` — Day 27을 24fps·저각도·피사체 1.5배로 다시 만든 실험판(17.3MB). 새 회차는 이 화면을 기준으로 한다(§6.1)
 - 12컷 미리보기: `downloads/papercraft-v2-preview.png`
 - 조립 스크립트·설명: `work/papercraft-day24/hybrid_v2/build_v2.py`, `work/papercraft-day24/hybrid_v2/README.md`
 
@@ -302,6 +314,7 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 | :--- | :--- |
 | 비율·해상도 | **16:9 가로**, 1920×1080 |
 | 프레임·코덱 | 24fps, H.264 + AAC 48kHz 스테레오 |
+| **기본 무대(마스터)** | `assets/papercraft-v2-24fps/master/` — **진짜 24fps**(1,083프레임, 12fps 업스케일 아님) · **저각도**(주행 피치 37°, 정차 34°) · **피사체 1.5배**(카메라 거리 31, 기존 50) · 1920×1080 · tv(limited)/bt709 |
 | 길이 | **2분 10초~2분 50초** (참조본 2:13.75 = 18비트) |
 | 업로드 파일 | **20MB 이하** (`hybrid_{lang}_up.mp4`) |
 | 라우드니스 | **-16 LUFS · True Peak -1.5dB** (2패스 `loudnorm`) |
@@ -341,19 +354,18 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 
 ### 6.3 재사용 자산 (경로 고정)
 
-> GitHub 클론 경로는 **`assets/papercraft-day24/…`**다(§0 대응표). 아래 표는 피클 작업
-> 폴더 기준이며 파일 이름·하위 구조는 같다.
+> 기본 마스터는 **`assets/papercraft-v2-24fps/…`**, 조립 도구는 **`assets/papercraft-day24/…`**다
+> (§0 대응표). 아래 표는 피클 작업 폴더 기준이며 파일 이름·하위 구조는 같다.
 
 | 자산 | 경로 | 쓰임 |
 | :--- | :--- | :--- |
-| 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `signed` `bridges` `cards` `sect N` `endcard` `assemble` |
+| 조립 스크립트 | `work/papercraft-day24/hybrid_v2/build_v2.py` | `cards` `sect N` `endcard` `assemble` (브리지는 `signs_v2.py`) |
 | 조립 설명 | `work/papercraft-day24/hybrid_v2/README.md` | 세그먼트 타임코드·인수인계 메모 |
-| 한국어 브리지(참조) | `work/papercraft-day24/bridges/bridge_{op,b12,b23,b34,end}.mp4` | Day 24 데모에서 잘라 **한국어 자막이 박힌** 클립. 모양 기준이며 새 회차는 `frames`에서 뽑는다 |
-| 무자막 프레임 | `work/papercraft-day24/frames/film/f00000~f01585.jpg` (1280×720 · 12fps, 132.17초) | **글자가 전혀 없는 원본**. 브리지는 여기서 뽑는다(3D 재렌더 없음) |
-| 정거장 표지·사이렌 생성 | `work/papercraft-day24/hybrid_v2/signs.py` | `build_v2.py signed ko|en|ja`가 호출. 표지 PNG·브리지 렌더 |
-| 사이렌 음원 | `work/papercraft-day24/audio/siren.wav` | 6초 루프 2톤 삐요삐요 · -23 LUFS. 생성기 `tools/make_siren.py` |
-| 표준 브리지 산출 | `work/papercraft-day24/hybrid_v2/bridges_signed/{ko,en,ja}/` | 표지·사이렌이 들어간 브리지 5개(회차 폴더로 복사해 쓴다) |
-| 페이퍼크래프트 무대 | `work/papercraft-day24/scene.js` + `timeline.js` + `harness.js` + `lib/` | 고정 무대. 매일 그대로 쓴다 |
+| **무자막 마스터 클립(기본)** | `work/papercraft-v2-24fps/master/bridge_{op,b12,b23,b34,end}.mp4` | **24fps·저각도·1.5배 원본**. 글자·표지·사이렌이 전혀 없고 페이퍼 앰비언스만 깔려 있다. 브리지는 여기서 나온다(3D 재렌더 없음) |
+| 정거장 표지·사이렌 생성 | `work/papercraft-v2-24fps/signs_v2.py` (+ `signs.py`) | 마스터 클립 위에 표지 판·사이렌을 얹어 `bridges/{lang}/` 생성 |
+| 사이렌 음원 | `work/papercraft-v2-24fps/siren.wav` | 6초 루프 2톤 삐요삐요 · -23 LUFS. 생성기 `work/papercraft-day24/tools/make_siren.py` |
+| 표준 브리지 산출 | `work/papercraft-v2-24fps/bridges/{ko,en,ja}/` | 표지·사이렌이 들어간 브리지 5개(회차 폴더로 복사해 쓴다) |
+| 페이퍼크래프트 무대 | `work/papercraft-v2-24fps/scene.js` + `timeline.js` + `harness.js` + `lib/` | 고정 무대. **다시 렌더할 때만** 쓴다 |
 | 3D 아트(참고) | `work/papercraft-day24/art/memo1~4.png`, `title.png`, `end.png` | 씬이 불러오기만 하고 화면에 그리지 않는다. 바꿀 필요 없음 |
 | 한국어 음성 | `work/papercraft-day24/audio/beat01~18.mp3` | Day 24 Typecast 캐시(다른 주제는 새로 합성) |
 | 앰비언스 | `work/papercraft-day24/audio/paper.wav` | 카드 구간 배경 |
@@ -361,40 +373,44 @@ https://htmlpreview.github.io/?https://raw.githubusercontent.com/kst104/github.c
 
 - 브리지 고정 구간(초): `op 0.00–14.60`, `b12 34.60–39.10`, `b23 60.60–64.95`, `b34 96.70–101.40`, `end 115.20–132.18`.
   이 값은 `timeline.js`의 정류장 시각에서 나온다. 정류장 시각을 바꾸지 않는 한 그대로 쓴다.
-- 프레임 번호 = 초 × 12 (`f00415.jpg` = 34.58초). **표준 브리지는 `python3 build_v2.py signed ko`로 만든다(§6.4).** 아래 수동 명령은 그날 자막을 직접 굽거나 구간을 바꿀 때만 쓴다. 무자막 프레임으로 `b12`(34.60~39.10초)를 뽑는 예:
+- 브리지 5개는 **마스터 클립을 그대로 쓰거나 표지·사이렌만 얹으면 된다.** 3D 재렌더도, 프레임 추출도 없다.
+  **표준 브리지는 `python3 signs_v2.py ko`로 만든다(§6.4).** 아래는 마스터 클립에서 `b12`를 그대로 꺼내 쓰는 예(표지·사이렌 없이):
 
 ```bash
-cd work/papercraft-day24
-/workspace/.local/bin/ffmpeg -y -framerate 12 -start_number 415 \
-  -i frames/film/f%05d.jpg -ss 34.6 -t 4.5 -i audio/paper.wav \
-  -filter_complex "[0:v]fps=24,scale=1920:1080:flags=lanczos,unsharp=5:5:0.35:5:5:0,format=yuv420p[v];[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=1.6,afade=t=in:st=0:d=0.2,afade=t=out:st=4.3:d=0.2[a]" \
-  -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p \
-  -color_range tv -colorspace bt709 -c:a aac -b:a 192k -t 4.5 bridges_NN/bridge_b12.mp4
+cd work/papercraft-v2-24fps
+cp master/bridge_b12.mp4 bridges_NN/bridge_b12.mp4          # 앰비언스까지 들어 있어 그대로 합성된다
+python3 signs_v2.py ko --only b12                            # 표지·사이렌을 얹으려면 이 한 줄
 ```
 
-  `-start_number`로 시작 프레임을 정하고 `-t`로 길이를 준다. `-frames:v`를 쓰면 24fps 출력 기준으로 잘려 길이가 반이 된다.
-  프레임은 1280×720이라 1920×1080으로 올릴 때 참조본과 같이 `unsharp=5:5:0.35`를 준다(`make_video.py`와 동일).
-  **브리지에도 오디오 트랙을 반드시 넣는다** — `assemble`이 세그먼트마다 오디오를 읽으므로 무음 트랙이라도 없으면 합성에서 멈춘다. 위 예시는 `audio/paper.wav`를 앰비언스로 깔고 앞뒤 0.2초 페이드를 준 것이다.
+  마스터 클립은 이미 1920×1080·24fps·tv(limited)·bt709로 인코딩돼 있어 업스케일·unsharp이 필요 없다.
+  **브리지에도 오디오 트랙이 반드시 있어야 한다** — `assemble`이 세그먼트마다 오디오를 읽으므로 무음 트랙이라도 없으면 합성에서 멈춘다. 마스터 클립에는 `paper.wav` 앰비언스(볼륨 1.6, 앞뒤 페이드)가 이미 들어 있다.
 
-### 6.4 정거장 표지·사이렌 브리지 (2026-12-04 표준)
+### 6.4 정거장 표지·사이렌 브리지 (2026-12-04 확정 — 24fps 저각도 마스터 기준)
 
-브리지는 **데모 클립을 자르지 않고** `frames/film`(무자막)에서 뽑아, 그 위에 표지 판과 사이렌을
-얹는다. 생성 스크립트는 `work/papercraft-day24/hybrid_v2/signs.py`이고 진입점은 `signed` 명령이다.
+브리지는 **데모 클립을 자르지 않고**, `master/`의 무자막 24fps 마스터 클립 위에 표지 판과
+사이렌을 얹어 만든다. 생성 스크립트는 `work/papercraft-v2-24fps/signs_v2.py`(표지 판은 `signs.py`)다.
+3D 재렌더도, 프레임 추출도 없다 — **같은 마스터 클립을 ko·en·ja가 그대로 재사용**하고 표지 글자만 바뀐다.
 
 ```bash
-# 오르카릴스(GitHub 클론)                       # 피클 작업 폴더
-cd assets/papercraft-day24/hybrid_v2           # cd work/papercraft-day24/hybrid_v2
-python3 build_v2.py signed ko     # -> bridges_signed/ko/bridge_{op,b12,b23,b34,end}.mp4
-python3 build_v2.py signed en
-python3 build_v2.py signed ja
-python3 build_v2.py assemble bridges_signed/ko   # 표지·사이렌 브리지로 최종 합성
+# 오르카릴스(GitHub 클론)                          # 피클 작업 폴더
+cd assets/papercraft-v2-24fps                     # cd work/papercraft-v2-24fps/pkg
+python3 signs_v2.py ko     # -> bridges/ko/bridge_{op,b12,b23,b34,end}.mp4 (+ bridges/ko/signs/*.png)
+python3 signs_v2.py en
+python3 signs_v2.py ja
+cd ../papercraft-day24/hybrid_v2                  # 조립은 이 스크립트로
+python3 build_v2.py assemble ../../papercraft-v2-24fps/bridges/ko   # 표지·사이렌 브리지로 최종 합성
 ```
+
+- `signs_v2.py` 옵션: `--only b23`(한 구간만), `--crf 20`(기본), `--signs-only`(표지 PNG만 다시).
+- 브리지 5개는 **회차마다 다시 만들 필요가 없다.** 정거장 시각(`timeline.js` `stations[].start`)이나
+  표지 문구(`signs.py` `WORDS`)를 바꿀 때만 다시 돌린다. 표지·사이렌이 없는 `end`는 마스터 클립을 그대로 써도 된다.
+- 이미 만들어 둔 브리지는 회차 폴더에 복사해 두고, 새 회차는 복사본을 쓴다(마스터는 건드리지 않는다).
 
 | 요소 | 규칙 |
 | :--- | :--- |
 | 정거장 표지 | 화면 **우상단** 종이 팻말 한 장. `정거장 1 · 원인` / `Stop 2 · Diagnosis` / `停留所4 · 予防・注意` 처럼 그 언어 표기. 패널 폭은 글자에 맞춰 자동(`_fit`, 최대 76px). 주행 시작과 함께 0.55초 페이드 인 → **도착 0.10초 전**에 오렌지 테두리 + `도착`/`ARRIVED`/`到着` 꼬리표로 강조(강조판은 0.10초만 겹쳐 바꿔 끼운다 — 길게 겹치면 반투명으로 흐려진다) → 카드로 넘어가며 0.32초 페이드 아웃 |
-| 사이렌 | `audio/siren.wav`(6초 루프, 950↔700Hz 2톤, -23 LUFS)를 브리지 내내 볼륨 0.9로 깔고, **도착 0.62초 전부터 페이드아웃해 정차 순간 무음**. `amix normalize=0` + `alimiter 0.95`로 앰비언스와 섞는다 |
-| 앰비언스 | `audio/paper.wav` 볼륨 1.6(정차 뒤 카드 전까지 이 소리만 남아 자연스러운 숨이 생긴다) |
+| 사이렌 | `siren.wav`(6초 루프, 950↔700Hz 2톤, -23 LUFS)를 브리지 내내 볼륨 0.9로 깔고, **도착 0.62초 전부터 페이드아웃해 정차 순간 무음**. `amix normalize=0` + `alimiter 0.95`로 앰비언스와 섞는다 |
+| 앰비언스 | 마스터 클립에 `paper.wav` 볼륨 1.6이 이미 들어 있다(정차 뒤 카드 전까지 이 소리만 남아 자연스러운 숨이 생긴다). `signs_v2.py`는 앰비언스를 다시 깔지 않고 사이렌만 더한다 |
 | 표지·사이렌 없는 구간 | `end`(병원 도착·엔딩)만 앰비언스만 쓴다 — 정거장 4개(1~4)에만 표지·사이렌 |
 | 위치 선정 이유 | 표지를 우상단에 두는 이유는 b34(병원으로 가는 구간)에서 병원 건물이 화면 **왼쪽·중앙 상단**을 차지해, 중앙 상단에 두면 건물을 가리기 때문이다. 네 구간 모두 우상단이 비어 있다 |
 
@@ -402,27 +418,27 @@ python3 build_v2.py assemble bridges_signed/ko   # 표지·사이렌 브리지�
 
 | 브리지 | 길이 | 도착 | 표지 등장 | 사이렌 무음 |
 | :--- | :--- | :--- | :--- | :--- |
-| `op` | 14.60 | 13.95 | 6.25 | 13.95 |
+| `op` | 14.58 | 13.95 | 6.25 | 13.95 |
 | `b12` | 4.50 | 3.66 | 0.05 | 3.66 |
-| `b23` | 4.35 | 3.47 | 0.05 | 3.47 |
+| `b23` | 4.38 | 3.47 | 0.05 | 3.47 |
 | `b34` | 4.71 | 3.59 | 0.05 | 3.59 |
-| `end` | 17.00 | — | 없음 | 없음 |
+| `end` | 16.96 | — | 없음 | 없음 |
 
 - `op`만 표지를 도착 7.7초 전에 띄운다(마을·타이틀을 먼저 보여 주고, 주행 후반에 "지금 원인 정거장으로 간다"를 각인). 짧은 `b12`·`b23`·`b34`는 컷과 동시에 표지가 떠야 한다 — 그래야 캐릭터 해설이 끝난 뒤 어느 정거장으로 가는지가 먼저 읽힌다.
 - 확인(눈과 귀로 한 번씩). 아래 예는 `b23`(길이 4.35초 · 도착 3.47초):
 
 ```bash
-# ① 표지가 보이는 프레임(도착 직전)
-/workspace/.local/bin/ffmpeg -y -ss 3.4 -i bridges_signed/ko/bridge_b23.mp4 -frames:v 1 chk_b23.jpg
+# ① 표지가 보이는 프레임(도착 직전 · 도착 0.10초 전에 오렌지 강조 + '도착' 꼬리표)
+/workspace/.local/bin/ffmpeg -y -ss 3.7 -i bridges/ko/bridge_b23.mp4 -frames:v 1 chk_b23.jpg
 # ② 주행 중에는 사이렌이 (-24 LUFS), 정차 뒤에는 무음(-70 LUFS 바닥)
-/workspace/.local/bin/ffmpeg -hide_banner -ss 1.0 -t 0.6 -i bridges_signed/ko/bridge_b23.mp4 \
-  -af ebur128 -f null /dev/null 2>&1 | grep "I:" | tail -1    # -24.0 LUFS
-/workspace/.local/bin/ffmpeg -hide_banner -ss 3.6 -t 0.6 -i bridges_signed/ko/bridge_b23.mp4 \
+/workspace/.local/bin/ffmpeg -hide_banner -ss 0.8 -t 0.6 -i bridges/ko/bridge_b23.mp4 \
+  -af ebur128 -f null /dev/null 2>&1 | grep "I:" | tail -1    # -23.7 LUFS
+/workspace/.local/bin/ffmpeg -hide_banner -ss 3.5 -t 0.6 -i bridges/ko/bridge_b23.mp4 \
   -af ebur128 -f null /dev/null 2>&1 | grep "I:" | tail -1    # -70.0 LUFS (무음)
 ```
 
-- 사이렌 자체를 다시 만들려면 `python3 tools/make_siren.py` (6초 루프, LUFS 자동 보정). 브리지에 얹는 볼륨은 `signs.py` `volume=0.9`다.
-- 다른 주제·다른 회차도 **표지 문구만 바뀐다**: `signs.py`의 `WORDS`(원인·진단·치료·예방·주의)를 그날 챕터명으로 고치면 된다.
+- 사이렌 자체를 다시 만들려면 `python3 work/papercraft-day24/tools/make_siren.py` (6초 루프, LUFS 자동 보정). 브리지에 얹는 볼륨은 `signs_v2.py` `volume=0.9`다.
+- 다른 주제·다른 회차도 **표지 문구만 바뀐다**: `signs.py`의 `WORDS`(원인·진단·치료·예방·주의)를 그날 챕터명으로 고치면 된다(그 뒤 `signs_v2.py` 재실행).
 - 표지 모양·위치 기준 이미지: `docs/jal-ui-jeong-ba-stop-sign-siren.jpg`(정거장 1~4 정차 장면 4컷) ·
   움직이는 예: `downloads/2026-12-04-stop-sign-siren-preview.mp4`(22.7초).
 
@@ -432,24 +448,24 @@ python3 build_v2.py assemble bridges_signed/ko   # 표지·사이렌 브리지�
 
    - 경로 상수는 더 이상 `build_v2.py`에 없다 — `papercraft_cfg.py`가 저장소 안에서 자동으로 찾는다(필요하면 `FFMPEG`·`PAPERCRAFT_FONT`·`PAPERCRAFT_ENGINE`·`PAPERCRAFT_OUT` 환경변수).
    - 카드·엔딩 문구는 **`cards.json`에 넣는 것을 권장**한다(코드 수정 없이 `--lang ko|en|ja`). 상단 `Day NN · 주제`는 `header`, 하단 `자세한 칼럼은 댓글 참조`·`잘.의.정.바`·`정류장 N`은 `build_v2.py`의 `LABELS`가 언어별로 자동 처리한다.
-   - 표지·사이렌 브리지는 `signed`가 폴더 안 `bridges_signed/{lang}/`에 만든다(경로 상수 바꿀 필요 없음).
-2. **브리지 5개**: `python3 build_v2.py signed ko`(그날 언어별로 `en`·`ja`) — 무자막 원본의 고정 구간에서 뽑아 **정거장 표지와 사이렌을 자동으로 얹는다(§6.4)**. 3D 렌더는 없다. 표준 브리지는 저장소 `bridges_signed/`에 이미 있으니 정거장 시각이나 표지 문구를 바꿀 때만 다시 뽑는다. 엔딩(`endcard`)과 합성(`assemble`)은 `bridges_signed/{lang}/bridge_end.mp4`를 읽는다.
+   - 표지·사이렌 브리지는 `signs_v2.py`가 `papercraft-v2-24fps/bridges/{lang}/`에 만든다(경로 상수 바꿀 필요 없음).
+2. **브리지 5개**: `python3 signs_v2.py ko`(그날 언어별로 `en`·`ja`) — 24fps 저각도 마스터 클립 위에 **정거장 표지와 사이렌을 자동으로 얹는다(§6.4)**. 3D 렌더는 없다. 마스터 클립은 저장소 `master/`에 있으니 정거장 시각이나 표지 문구를 바꿀 때만 다시 뽑는다. 엔딩(`endcard`)과 합성(`assemble`)은 `bridges/{lang}/bridge_end.mp4`를 읽는다.
 3. **전환 카드**: `python3 build_v2.py cards [--spec cards.json] [--lang ko|en|ja]` — 문구는 `cards.json`(없으면 `CARDS`), 상단 `Day 24 · 소아 고열과 열성경련`은 `cards.json`의 `header`.
 4. **캐릭터 컷**: `python3 build_v2.py sect 1|2|3|4` — `SECTIONS`의 `chapter`·`caption`·`badge`·`memo`와 `audio`를 그날 원고 18비트로 바꿔다.
-5. **엔딩·합성**: `python3 build_v2.py endcard bridges_signed/ko` → `python3 build_v2.py assemble bridges_signed/ko`(언어별로 그 브리지 폴더를 넘긴다). 결과는 `out/hybrid_{lang}.mp4`.
+5. **엔딩·합성**: `python3 build_v2.py endcard ../../papercraft-v2-24fps/bridges/ko` → `python3 build_v2.py assemble ../../papercraft-v2-24fps/bridges/ko`(언어별로 그 브리지 폴더를 넘긴다). 결과는 `out/hybrid_{lang}.mp4`.
 6. **경량본**: 20MB를 넘으면 6.8의 재인코딩을 한다. 업로드 파일 3개는 `content/YYYY-MM-DD-01/video/hybrid/{ko,en,ja}/`로 복사해 회차 폴더에 남긴다.
 
 ```bash
-cd assets/papercraft-day24/hybrid_NN     # (피클 작업 폴더: work/papercraft-day24/hybrid_NN)
-# 1) 브리지 5개(표지+사이렌) — 언어별로, 필요할 때만
-python3 build_v2.py signed ko
+cd assets/papercraft-v2-24fps            # 1) 브리지 5개(표지+사이렌) — 언어별로, 필요할 때만
+python3 signs_v2.py ko
+cd ../papercraft-day24/hybrid_NN         # (피클 작업 폴더: work/papercraft-day24/hybrid_NN)
 python3 build_v2.py cards --lang ko
 for n in 1 2 3 4; do python3 build_v2.py sect $n; done
-python3 build_v2.py endcard bridges_signed/ko
-python3 build_v2.py assemble bridges_signed/ko   # xfade 0.45 + 등출력 오디오 + -16 LUFS 2패스
+python3 build_v2.py endcard ../../papercraft-v2-24fps/bridges/ko
+python3 build_v2.py assemble ../../papercraft-v2-24fps/bridges/ko   # xfade 0.45 + 등출력 오디오 + -16 LUFS 2패스
 ```
 
-- `build_v2.py bridges`는 Day 24 데모에서 **한국어 자막이 박힌** 참조 클립을 다시 만드는 명령이다(참조 재현용). 새 회차·다른 언어는 `signed`로 뽑는다(6.4).
+- `build_v2.py bridges`는 Day 24 데모에서 **한국어 자막이 박힌** 참조 클립을 다시 만드는 명령이다(참조 재현용). 새 회차·다른 언어의 브리지는 `signs_v2.py`로 뽑는다(§6.4).
 
 - `assemble`은 `video_merged.mp4` → `audio_final.wav` → `OUT`(최종 MP4) 순으로 만든다. 실행 로그의 `segments:` 목록이 그날의 세그먼트 길이이므로 `times.md`에 옮겨 적어 전달한다.
 - 섹션 렌더는 Typecast 캐시(`audio/beat*.mp3`)를 재사용하므로, 같은 음성이면 몇 번을 다시 렌더해도 타이밍이 같다.
@@ -458,7 +474,7 @@ python3 build_v2.py assemble bridges_signed/ko   # xfade 0.45 + 등출력 오디
 
 | 바꿀 것 | 한국어 `잘.의.정.바` | 영어 `MedFact Check` | 일본어 `医療の真実チェック` |
 | :--- | :--- | :--- | :--- |
-| 브리지 | `frames/film` + 한국어 drawtext(자막은 생략 가능) | `frames/film` + 영어 drawtext | `frames/film` + 일본어 drawtext |
+| 브리지 | 마스터 클립 + 한국어 표지(`signs_v2.py ko`) | 마스터 클립 + 영어 표지(`signs_v2.py en`) | 마스터 클립 + 일본어 표지(`signs_v2.py ja`) |
 | 전환 카드 | `( 원인 ) ( 진단 ) ( 치료 ) ( 예방 · 주의 )` | `( CAUSE ) ( DIAGNOSIS ) ( TREATMENT ) ( PREVENTION )` | `( 原因 ) ( 診断 ) ( 治療 ) ( 予防・注意 )` |
 | 정거장 표지 | `정거장 1 · 원인` · 꼬리표 `도착` | `Stop 1 · Cause` · `ARRIVED` | `停留所1 · 原因` · `到着` |
 | 상단·하단 문구 | `잘.의.정.바` · `자세한 칼럼은 댓글 참조` | `MedFact Check` · `Full column in the comments` | `医療の真実チェック` · `詳しいコラムはコメント欄` |
@@ -467,8 +483,8 @@ python3 build_v2.py assemble bridges_signed/ko   # xfade 0.45 + 등출력 오디
 | 응급·단위 | 119 · 섭씨 | **911 · 화씨(°F)** | **119 · 섭씨(°C)** |
 | 엔딩 | `잘.의.정.바였습니다` | `This was MedFact Check.` | `医療の真実チェックでした。` |
 
-- **확인된 사실**: 무자막 원본에는 글자가 전혀 없다(정류장 표지도 숫자만). 씬은 `art/memo1~4`를 불러오기만 하고 그리지 않는다. 그래서 영어·일본어 브리지도 **3D 재렌더 없이** 같은 프레임에서 뽑아 자막만 그 언어로 구우면 된다.
-- 한국어 `bridges/`는 데모에서 잘라 **한국어 자막이 박혀 있으니** 영어·일본어에는 절대 쓰지 않는다. 표준은 `bridges_signed/{ko,en,ja}/`를 그대로 쓰는 것이다(언어별 표지가 이미 구워져 있다).
+- **확인된 사실**: 마스터 클립에는 글자가 전혀 없다(정류장 표지도 숫자만). 씬은 `art/memo1~4`를 불러오기만 하고 그리지 않는다. 그래서 영어·일본어 브리지도 **3D 재렌더 없이 같은 마스터 클립 위에** 그 언어 표지만 얹으면 된다.
+- 한국어 브리지에 한국어 표지가 박혀 있으니 **영어·일본어에는 절대 쓰지 않는다**. 언어별로 `python3 signs_v2.py {ko,en,ja}`를 각각 돌려 표지가 그 언어로 구워진 폴더를 쓴다.
 - 시간이 없을 때의 차선책: 브리지에 자막을 굽지 않고(설명은 캐릭터 컷이 한다) 카드·캐릭터 컷·음성만 현지화한다. 이 경우 전달 메시지에 **"브리지 자막 없음"**이라고 적는다.
 - 폰트: `/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf` 하나로 한·영·일이 모두 찍힌다(한자·가나 포함). 다른 환경에서는 `PAPERCRAFT_FONT`에 Noto Sans CJK 경로를 넘긴다(`papercraft_cfg.py`·`engine/paperdoll_video_engine.py`가 자동으로 찾기도 한다).
 
@@ -630,12 +646,15 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 | 자막이 영상보다 김 | 마지막 큐 계산 오류 | `write_srt` 타임라인 재확인, 영상 길이와 비교 |
 | 영상이 2분 10초 미만 | 비트 부족 | 비트 18개 이상, 비트당 2줄 이내로 보강 |
 | 전환 카드가 1초도 안 보임 | 카드 클립이 1.95초보다 짧음 | 카드 1.95초 유지(디졸브 0.45×2 제외) |
-| 영어·일본어판 브리지에 한국어 자막이 보임 | `bridges/`(한국어 클립)를 그대로 씀 | `frames/film`에서 다시 뽑아 그 언어 자막을 굽는다 |
+| 영어·일본어판 브리지에 한국어 표지가 보임 | `bridges/ko`(한국어 클립)를 그대로 씀 | `python3 signs_v2.py en`(또는 `ja`)로 언어별 브리지를 새로 만든다 |
 | 영상 경계에서 음량이 튐 | 단순 concat | `assemble`의 등출력 크로스페이드 사용 |
 | 최종 파일이 20MB 초과 | CRF16 마스터 | CRF29·1050k로 재인코딩 |
 | 영어·일본어에서 숫자 오독 | 현지 표기 미변환 | 911/119, 화씨/섭씨, 단위·기관명 현지화 |
-| 정거장 표지가 안 보임 | `bridges`(데모 클립)를 그대로 씀 | `python3 build_v2.py signed ko`로 다시 뽑아 `bridges_signed/{lang}/`를 쓴다 |
-| 사이렌이 카드 구간까지 남음 | `timeline.js` 정거장 시각과 브리지 구간이 안 맞음 | 브리지 재생성(도착−0.62s 페이드아웃 자동), 프레임으로 정차 시점 확인 |
+| 정거장 표지가 안 보임 | 표지 없는 마스터 클립을 그대로 씀 | `python3 signs_v2.py ko`로 표지·사이렌을 얹은 `bridges/{lang}/`를 쓴다 |
+| 영상이 예전처럼 거칠다(움직임이 끊김) | 12fps 업스케일 브리지를 씀 | `master/`의 24fps 클립을 쓴다. `video: 24fps·1080p·tv` 확인(`ffmpeg -i`) |
+| 구급차·건물이 작게 보임 | 카메라 거리 50(구 마스터) 구도 | `master/`는 거리 31·피치 37°/34°(1.5배). 구도를 바꾸려면 `scene.js` 수정 후 재렌더(README) |
+| 사이렌이 카드 구간까지 남음 | `timeline.js` 정거장 시각과 브리지 구간이 안 맞음 | `signs_v2.py`로 브리지 재생성(도착−0.62s 페이드아웃 자동), 프레임으로 정차 시점 확인 |
+| 사이렌이 너무 큼/작음 | 브리지 믹싱 볼륨 | `signs_v2.py`의 `volume=0.9` 조절. 음원 자체는 `tools/make_siren.py`가 -23 LUFS로 고정 |
 | 표지 글자가 패널 밖으로 넘침 | 라벨이 길어짐(EN Prevention·JA 予防・注意) | `signs.py` `_fit`이 자동 축소(76→42px). 임의로 폰트를 키우지 않는다 |
 | 표지가 도착 때 흐려짐 | 강조판을 길게 크로스페이드함 | `signs.py`의 강조 크로스페이드 0.10초 유지(둘 다 반투명이면 표지가 비쳐 보인다) |
 | 표지가 병원 건물을 가림 | 표지를 중앙 상단에 둠 | 표지는 **우상단** 고정(§6.4) |
@@ -649,15 +668,17 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 
 | 용도 | GitHub 클론 | 피클 작업 폴더 |
 | :--- | :--- | :--- |
-| 교차편집 자산 안내 | `assets/papercraft-day24/README.md` | — |
+| **24fps 마스터 안내** | `assets/papercraft-v2-24fps/README.md` | — |
+| 교차편집 자산 안내(조립) | `assets/papercraft-day24/README.md` | — |
 | 조립 스크립트·설명 | `assets/papercraft-day24/hybrid_v2/{build_v2.py,signs.py,README.md}` | `work/papercraft-day24/hybrid_v2/` |
 | 경로·폰트·ffmpeg 탐색 | `assets/papercraft-day24/hybrid_v2/papercraft_cfg.py` | 같음 |
 | 회차 카드·엔딩 문구 | `assets/papercraft-day24/hybrid_v2/cards.json` | 같음 |
 | 사이렌 생성기 | `assets/papercraft-day24/tools/make_siren.py` | `work/papercraft-day24/tools/make_siren.py` |
-| 사이렌·앰비언스 | `assets/papercraft-day24/audio/{siren.wav,paper.wav}` | 같음 |
-| 표준 브리지 3개 언어 | `assets/papercraft-day24/bridges_signed/` | `work/papercraft-day24/hybrid_v2/bridges_signed/` |
-| 무자막 원본 | `assets/papercraft-day24/film/film_nosub_1280x720_12fps.mp4` | `work/papercraft-day24/frames/film/` |
-| 무대·아트 | `assets/papercraft-day24/{scene.js,timeline.js,harness.js,lib,art}` | 같음 |
+| 사이렌(v2)·앰비언스 | `assets/papercraft-v2-24fps/siren.wav` · `assets/papercraft-day24/audio/paper.wav` | 같음 |
+| **무자막 24fps 마스터 클립** | `assets/papercraft-v2-24fps/master/` | `work/papercraft-v2-24fps/master/` |
+| **표지·사이렌 생성(v2)** | `assets/papercraft-v2-24fps/{signs_v2.py,signs.py}` | `work/papercraft-v2-24fps/pkg/` |
+| **언어별 표준 브리지** | `assets/papercraft-v2-24fps/bridges/{ko,en,ja}/` (실행 시 생성) | `work/papercraft-v2-24fps/pkg/bridges/` |
+| 무대(다시 렌더용)·아트 | `assets/papercraft-v2-24fps/{scene.js,timeline.js,harness.js,lib}` · `assets/papercraft-day24/art` | 같음 |
 | 완성 참조본 | `assets/papercraft-day24/reference/day24-hybrid-v2-reference.mp4` | `downloads/2026-12-03-day24-papercraft-hybrid-v2.mp4` |
 | 표지·사이렌 미리보기 | `assets/papercraft-day24/reference/stop-sign-siren-preview.{mp4,png}` | `downloads/2026-12-04-stop-sign-siren-preview.{mp4,png}` |
 | 모션 엔진 | `engine/paperdoll_long_16x9.py` | `work/content-automation-engine/engine/paperdoll_long_16x9.py` |
@@ -675,6 +696,16 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 
 ## 12. 변경 이력
 
+- **2026-12-04 (기본 마스터 확정 — 24fps·저각도·1.5배)**: 승태 님이 Day 27 실험판
+  (`downloads/2026-12-04-day27-kr-24fps-lowangle-exp.mp4`)을 보고 **"이 마스터를 기본값으로 하고,
+  기존 영상 교체는 안 해도 돼"**라고 확정했다. 2026-12-05 제작분부터 적용한다.
+  새 기본 무대 `assets/papercraft-v2-24fps/`: **진짜 24fps**(1,083프레임을 1/24초 간격으로 새로 렌더,
+  12fps 업스케일·홀드 프레임 없음) · **저각도**(주행 피치 37°, 정차 34° — 기존 47°/45.5°) ·
+  **피사체 1.5배**(카메라 거리 50→31) · 1920×1080 · tv(limited)/bt709. 무자막 마스터 클립 5개
+  (합계 22.7MB)를 `master/`에 두고 `signs_v2.py`가 표지·사이렌을 얹는다. 구 `bridges_signed/`(12fps
+  업스케일 3개 언어)와 `film/film_nosub_1280x720_12fps.mp4`는 저장소 1GB 한도 때문에 정리했다.
+  §0·경로 대응표·§6.1·§6.3·§6.4·§6.5·§6.6·§10·§11 반영.
+
 - **2026-12-04 (자산 GitHub 연결)**: 교차편집 자산을 저장소 `assets/papercraft-day24/`에
   올리고 오르카릴스가 `git clone`/`git pull` 한 번으로 쓰게 했다. §0(클론 명령·경로 대응표),
   §6.3·§6.5·§6.6·§11 반영. 무자막 원본은 JPG 1,586장(301MB) 대신 `film/film_nosub_1280x720_12fps.mp4`
@@ -684,7 +715,7 @@ ls -la hybrid_ko_up.mp4     # 20MB 이하 확인
 - **2026-12-04 (표지·사이렌)**: 승태 님 지시로 브리지에 ① 정거장 표지 판(우상단,
   `정거장 N · 원인/진단/치료/예방·주의`, 페이드 인 → 도착 강조) ② 주행 삐요삐요 사이렌
   (`audio/siren.wav`, -23 LUFS, 정차 시 페이드아웃) ③ `주행 → 정차 → 1초 글씨 전환 카드
-  → 캐릭터 해설` 순서를 고정했다. 생성은 `python3 build_v2.py signed ko|en|ja`(signs.py).
+  → 캐릭터 해설` 순서를 고정했다. 생성은 `python3 build_v2.py signed ko|en|ja`(signs.py) — 이후 2026-12-04 기본 마스터 확정으로 `signs_v2.py`가 이 역할을 맡는다.
   §6.1·§6.2·§6.3·§6.4·§6.6·§6.11·§8·§10 반영.
 - **2026-12-04**: 표준 영상을 페이퍼크래프트 × 캐릭터 **교차편집**으로 전환. Day 24 v2
   (2:13.75·15.2MB)의 13세그먼트 구조·0.45초 디졸브·카드 1.95초·-16 LUFS·20MB 규격과

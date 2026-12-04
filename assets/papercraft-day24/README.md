@@ -1,5 +1,11 @@
 # 페이퍼크래프트 × 캐릭터 교차편집 자산 (Day 24 표준)
 
+> **2026-12-04 갱신 — 기본 무대가 바뀌었다.** 새 회차의 브리지는 이 폴더가 아니라
+> **`assets/papercraft-v2-24fps/`**(24fps · 저각도 37°/34° · 피사체 1.5배 마스터)에서 뽑는다.
+> 이 폴더는 **조립 스크립트·전환 카드·캐릭터 컷·음성·앰비언스**를 맡는다.
+> 구 `bridges_signed/`(12fps 업스케일)와 `film/film_nosub_1280x720_12fps.mp4`는 저장소
+> 1GB 한도 때문에 정리했다(이미 올라간 지난 회차 영상은 다시 만들지 않는다).
+
 『잘.의.정.바』 16:9 롱폼 **표준 교차편집**을 그대로 다시 만들 수 있게 모아 둔 자산이다.
 구급차 주행(정거장 표지 + 삐요삐요 사이렌) → 정차 → 글씨 전환 카드 → 캐릭터 해설이
 4정거장 반복되고, 병원 도착 엔딩으로 끝난다.
@@ -14,7 +20,7 @@
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/kst104/github.com-new.git geongtae
 cd geongtae
-git sparse-checkout set assets/papercraft-day24 engine assets/characters assets/backgrounds
+git sparse-checkout set assets/papercraft-v2-24fps assets/papercraft-day24 engine assets/characters assets/backgrounds
 ```
 
 이미 받아 두었다면 자산만 갱신한다.
