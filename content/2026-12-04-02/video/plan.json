@@ -1,0 +1,696 @@
+{
+ "total": 185.95,
+ "beats": [
+  {
+   "speaker": "adult_woman",
+   "chapter": "오늘의 질문",
+   "caption": "하루에 3% 상승과 5% 하락, 무슨 일이었나",
+   "text": "오늘 코스피가 오 퍼센트 넘게 빠졌다면서요? 아침에는 삼 퍼센트 가까이 올랐다고 들었는데, 하루에 무슨 일이 있었어요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "srt": "오늘 코스피가 5% 넘게 빠졌다면서요? 아침에는 3% 가까이 올랐다고 들었는데, 하루에 무슨 일이 있었어요?",
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_01.wav",
+   "dur": 8.47,
+   "start": 0.0,
+   "end": 8.47
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "1. 하루 만에 반전",
+   "caption": "코스피 5,241.55 ▼5.01% · 6거래일 상승 마감",
+   "text": "코스피는 이백칠십육 점 칠이 포인트, 오 점 영일 퍼센트 내린 오천이백사십일 점 오오로 마감했습니다. 육 거래일 상승이 멈췄습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "srt": "코스피는 276.72포인트, 5.01% 내린 5,241.55로 마감했습니다. 6거래일 상승이 멈췄습니다.",
+   "badge": "코스피 5,241.55 · ▼5.01%",
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_02.wav",
+   "dur": 10.97,
+   "start": 8.47,
+   "end": 19.44
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "1. 하루 만에 반전",
+   "caption": "아침에는 얼마나 올랐나",
+   "text": "아침에는 얼마나 올랐어요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_03.wav",
+   "dur": 2.42,
+   "start": 19.44,
+   "end": 21.86
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "1. 하루 만에 반전",
+   "caption": "고점 5,682.55 → 저점 5,226.87, 진폭 455.68pt",
+   "text": "장중 고점이 오천육백팔십이 점 오오, 저점이 오천이백이십육 점 팔칠이었습니다. 하루에 사백오십오 포인트를 오간 겁니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "장중 고점 5,682.55, 저점 5,226.87. 하루에 455.68포인트를 오갔습니다.",
+   "memo": [
+    "하루에 다 겪은 하루",
+    "시가 5,619.51 (+1.83%)",
+    "고점 5,682.55 (+2.98%)",
+    "저점 5,226.87 (-5.38%)",
+    "진폭 455.68 포인트"
+   ],
+   "memo_width": 560,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_04.wav",
+   "dur": 8.97,
+   "start": 21.86,
+   "end": 30.83
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "2. 원인",
+   "caption": "왜 갑자기 빠졌나",
+   "text": "원인이 뭐였어요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_05.wav",
+   "dur": 1.97,
+   "start": 30.83,
+   "end": 32.8
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "2. 원인",
+   "caption": "오픈AI 매출 목표 미달 보도 → AI 수익성 우려",
+   "text": "월스트리트저널이 오픈AI의 사분기 매출이 내부 목표에 못 미친다고 보도했습니다. 오전 열한 시 사십삼 분에 지수가 하락으로 돌아섰습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "월스트리트저널이 오픈AI의 4분기 매출이 목표에 못 미친다고 보도했습니다. 11시 43분 지수가 하락으로 돌아섰습니다.",
+   "memo": [
+    "원인은 미국발 뉴스 하나",
+    "오픈AI 4분기 매출 목표 미달 보도",
+    "AI 투자 수익성 우려 재점화",
+    "11시 43분 하락 전환"
+   ],
+   "memo_width": 560,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_06.wav",
+   "dur": 11.12,
+   "start": 32.8,
+   "end": 43.92
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "2. 원인",
+   "caption": "6거래일 상승의 중심이 AI 인프라였다",
+   "text": "지난 육 거래일 상승의 중심이 에이아이 인프라였습니다. 전력, 전선, 데이터센터, 반도체 한 줄기의 맨 앞에 오픈AI가 있었습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "6거래일 상승의 중심이 AI 인프라였습니다. 전력, 전선, 데이터센터, 반도체 한 줄기의 맨 앞에 오픈AI가 있었습니다.",
+   "graphic": {
+    "type": "chips",
+    "box": [
+     110,
+     236,
+     1010,
+     880
+    ],
+    "data": {
+     "title": "AI 인프라 한 줄기",
+     "sub": "오늘 하락이 집중된 자리",
+     "items": [
+      "반도체 (삼전·하닉·삼전기)",
+      "전선·전력",
+      "데이터센터",
+      "보안·AX",
+      "2차전지",
+      "로봇"
+     ],
+     "foot": "사슬 밖 종목은 오늘도 버텼습니다"
+    }
+   },
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_07.wav",
+   "dur": 10.12,
+   "start": 43.92,
+   "end": 54.04
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "3. 반도체",
+   "caption": "반도체는 얼마나 빠졌나",
+   "text": "그럼 반도체는 얼마나 빠졌어요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_08.wav",
+   "dur": 3.07,
+   "start": 54.04,
+   "end": 57.11
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "3. 반도체",
+   "caption": "삼전 188,800(-6.07%) · 하닉 1,253,000(-6.28%)",
+   "text": "삼성전자가 육 점 영칠 퍼센트 내린 십팔만 팔천팔백 원, 에스케이하이닉스가 육 점 이팔 퍼센트 내린 백이십오만 삼천 원입니다. 삼성전기는 팔 점 구육 퍼센트 빠졌습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "삼성전자 188,800원(-6.07%), SK하이닉스 1,253,000원(-6.28%), 삼성전기 965,000원(-8.96%).",
+   "badge": "삼전 -6.07% · 하닉 -6.28% · 삼전기 -8.96%",
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_09.wav",
+   "dur": 12.77,
+   "start": 57.11,
+   "end": 69.88
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "4. 수급",
+   "caption": "외국인이 판 건가",
+   "text": "수급은 어땠어요? 외국인이 다 판 건가요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_10.wav",
+   "dur": 3.67,
+   "start": 69.88,
+   "end": 73.55
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "4. 현물 수급",
+   "caption": "외인 -9,264억 · 개인 -4,442억 vs 기관 +4,633억",
+   "text": "유가증권시장에서 외국인이 구천이백육십사억, 개인이 사천사백사십이억을 순매도했습니다. 기관이 사천육백삼십삼억, 기타법인이 구천삼백팔십칠억을 샀습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "유가증권시장에서 외국인 -9,264억, 개인 -4,442억. 기관 +4,633억, 기타법인 +9,387억 순매수.",
+   "graphic": {
+    "type": "flowbars",
+    "box": [
+     110,
+     236,
+     1010,
+     880
+    ],
+    "data": {
+     "title": "현물 수급",
+     "sub": "유가증권시장, 12/4 정규장 (한국거래소)",
+     "max": 10000,
+     "rows": [
+      {
+       "label": "외국인",
+       "amount": -9264,
+       "value": "-9,264억"
+      },
+      {
+       "label": "기관",
+       "amount": 4633,
+       "value": "+4,633억"
+      },
+      {
+       "label": "기타법인",
+       "amount": 9387,
+       "value": "+9,387억"
+      },
+      {
+       "label": "개인",
+       "amount": -4442,
+       "value": "-4,442억"
+      }
+     ],
+     "foot": "외국인·개인 매도  ↔  기관·기타법인 매수"
+    }
+   },
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_11.wav",
+   "dur": 11.77,
+   "start": 73.55,
+   "end": 85.32
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "5. 선물 수급",
+   "caption": "선물은 외국인이 샀다면서요",
+   "text": "그런데 선물은 외국인이 샀다면서요? 어떻게 그럴 수가 있죠?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_12.wav",
+   "dur": 4.82,
+   "start": 85.32,
+   "end": 90.14
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "5. 선물 수급",
+   "caption": "외국인 선물 +1조5,640억, 기관 -1조7,470억",
+   "text": "외국인은 코스피200 선물을 일조 오천육백사십억 순매수했습니다. 현물에서 판 것보다 큽니다. 기관은 일조 칠천사백칠십억 팔았고, 개인은 천팔백십억을 샀습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "외국인은 코스피200 선물을 1조 5,640억 순매수했습니다. 현물에서 판 9,264억보다 큽니다. 기관 -1조 7,470억, 개인 +1,810억.",
+   "graphic": {
+    "type": "flowbars",
+    "box": [
+     110,
+     236,
+     1010,
+     880
+    ],
+    "data": {
+     "title": "선물 수급",
+     "sub": "코스피200 선물, 12/4 장 마감 후 집계",
+     "max": 17470,
+     "rows": [
+      {
+       "label": "외국인",
+       "amount": 15640,
+       "value": "+1조5,640억"
+      },
+      {
+       "label": "기관",
+       "amount": -17470,
+       "value": "-1조7,470억"
+      },
+      {
+       "label": "개인",
+       "amount": 1810,
+       "value": "+1,810억"
+      }
+     ],
+     "foot": "현물 매도와 선물 매수가 짝을 이뤘습니다"
+    }
+   },
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_13.wav",
+   "dur": 12.92,
+   "start": 90.14,
+   "end": 103.06
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "5. 선물 수급",
+   "caption": "현물 팔고 선물 산 것, 어떻게 봐야 하나",
+   "text": "현물을 팔고 선물을 샀다, 이건 어떻게 봐야 하나요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_14.wav",
+   "dur": 4.07,
+   "start": 103.06,
+   "end": 107.13
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "5. 선물 수급",
+   "caption": "이탈이 아니라 자리 옮기기, 베이시스 +0.65",
+   "text": "이탈이 아니라 자리 옮기기로 봅니다. 베이시스가 영 점 육오로 콘탱고를 유지했습니다. 선물이 비싸면 현물을 팔고 선물을 사는 쪽이 유리합니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "srt": "이탈이 아니라 자리 옮기기입니다. 베이시스 +0.65 콘탱고가 유지됐고, 선물이 비싸면 현물을 팔고 선물을 사는 쪽이 유리합니다.",
+   "badge": "베이시스 +0.65 · 콘탱고 유지",
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_15.wav",
+   "dur": 10.92,
+   "start": 107.13,
+   "end": 118.05
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "6. 5,250",
+   "caption": "5,250 지지는 괜찮은가",
+   "text": "그럼 조정은 어디까지 봐요? 오천이백오십 지지는 괜찮은가요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_16.wav",
+   "dur": 5.47,
+   "start": 118.05,
+   "end": 123.52
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "6. 5,250",
+   "caption": "저점 5,226.87 → 종가 5,241.55, 지지 확인",
+   "text": "장중에 오천이백이십육 점 팔칠까지 밀렸다가 오천이백사십일 점 오오로 마감했습니다. 오천이백오십 지지 판단은 유지합니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "장중 5,226.87까지 밀렸다가 5,241.55로 마감했습니다. 5,250 지지 판단은 유지합니다.",
+   "memo": [
+    "5,250 지지 구간",
+    "장중 저점 5,226.87",
+    "종가 5,241.55",
+    "5,200 아래로는 내려가지 않음",
+    "이 구간에서 매수 유입"
+   ],
+   "memo_width": 560,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_17.wav",
+   "dur": 9.07,
+   "start": 123.52,
+   "end": 132.59
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "7. 조정은 끝났나",
+   "caption": "예상은 약하락이었다면서요",
+   "text": "예상은 약하락에서 보합이었다면서요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_18.wav",
+   "dur": 3.62,
+   "start": 132.59,
+   "end": 136.21
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "7. 조정은 끝났나",
+   "caption": "예상보다 깊었지만, 조정은 하루에 소화",
+   "text": "예상보다 훨씬 깊었습니다. 그런데 그 조정을 하루 만에 다 소화했습니다. 뉴스와 차익 물량을 함께 털어낸 겁니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "예상보다 훨씬 깊었습니다. 그런데 그 조정을 하루 만에 다 소화했습니다.",
+   "memo": [
+    "조정은 하루에 소화",
+    "6거래일 상승 17.47%",
+    "그중 3분의 1을 하루에 반납",
+    "뉴스와 차익 물량을 함께 털어냄",
+    "5,200선 사수"
+   ],
+   "memo_width": 560,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_19.wav",
+   "dur": 8.92,
+   "start": 136.21,
+   "end": 145.13
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "8. 월요일",
+   "caption": "다음 주 월요일은 어떻게 보나",
+   "text": "그럼 다음 주 월요일은 어떻게 보세요?",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_20.wav",
+   "dur": 3.42,
+   "start": 145.13,
+   "end": 148.55
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "8. 월요일",
+   "caption": "미결제 -1,956계약, 새 숏이 아닌 롱 청산",
+   "text": "오늘 하락은 새 숏이 만든 것이 아니라 기존 롱이 털린 하락입니다. 미결제가 천구백오십육 계약 줄었고, 외국인은 선물을 크게 샀습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 615,
+     "cx": 1375
+    }
+   ],
+   "srt": "새 숏이 아니라 기존 롱이 털린 하락입니다. 미결제가 1,956계약 줄었고, 외국인은 선물을 크게 샀습니다.",
+   "badge": "미결제 159,723계약 · -1,956",
+   "memo": [
+    "선물 813.30 (-5.32%)",
+    "미결제 159,723계약 (-1,956)",
+    "외국인 풋옵션 +9,431계약",
+    "새 숏이 아닌 롱 청산",
+    "남은 포지션은 가볍다"
+   ],
+   "memo_width": 560,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_21.wav",
+   "dur": 10.67,
+   "start": 148.55,
+   "end": 159.22
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "8. 월요일",
+   "caption": "6,200 다이렉트, 18.3% 남았다",
+   "text": "육천이백 다이렉트는 그대로입니다. 오늘 오천이백사십일이니 십팔 점 삼 퍼센트 남았습니다. 즐거운 마음으로 월요일 장을 맞이하시면 됩니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "srt": "6,200 다이렉트는 그대로입니다. 오늘 5,241이니 18.3% 남았습니다. 즐거운 마음으로 월요일 장을 맞이하시면 됩니다.",
+   "badge": "6,200 다이렉트 · 18.3% 남음",
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_22.wav",
+   "dur": 10.62,
+   "start": 159.22,
+   "end": 169.84
+  },
+  {
+   "speaker": "adult_woman",
+   "chapter": "정리",
+   "caption": "오늘 정리해 주세요",
+   "text": "오늘 정리해 주세요.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_23.wav",
+   "dur": 2.07,
+   "start": 169.84,
+   "end": 171.91
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "정리",
+   "caption": "오늘 하락 · 월요일 상승·반등 기대",
+   "text": "오늘은 깊은 조정이었지만, 오천이백오십이 지지되고 외국인은 현물을 판 만큼 선물을 샀습니다. 월요일은 반등을 봅니다. 성공투자하세요.",
+   "cast": [],
+   "srt": "오늘은 깊은 조정, 5,250 지지. 외국인은 현물을 판 만큼 선물을 샀습니다. 월요일은 반등을 봅니다. 성공투자하세요.",
+   "graphic": {
+    "type": "direction",
+    "box": [
+     330,
+     236,
+     1590,
+     880
+    ],
+    "data": {
+     "title": "오늘과 다음 거래일의 방향",
+     "sub": "주식과 선물을 나눠서 봅니다",
+     "today": {
+      "head": "오늘 12/4 (금)",
+      "note": "코스피 5,241.55 (-5.01%)",
+      "rows": [
+       {
+        "label": "주식",
+        "value": "하락(깊은 조정)",
+        "dir": "down"
+       },
+       {
+        "label": "선물",
+        "value": "하락 (-5.32%)",
+        "dir": "down"
+       }
+      ]
+     },
+     "tomorrow": {
+      "head": "월요일 12/7 (월)",
+      "note": "5,250 지지 · 6,200 다이렉트 유지",
+      "rows": [
+       {
+        "label": "주식",
+        "value": "상승·반등 기대",
+        "dir": "up"
+       },
+       {
+        "label": "선물",
+        "value": "반등 기대",
+        "dir": "up"
+       }
+      ]
+     },
+     "foot": "현물을 판 만큼 선물을 샀다 · 이탈이 아닌 이동"
+    }
+   },
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_24.wav",
+   "dur": 9.97,
+   "start": 171.91,
+   "end": 181.88
+  },
+  {
+   "speaker": "adult_man",
+   "chapter": "정리",
+   "caption": "이 글은 오후 4시까지의 수급으로 분석했습니다",
+   "text": "이 글은 오후 네 시까지의 수급으로 분석했습니다.",
+   "cast": [
+    {
+     "name": "adult_man",
+     "height": 620,
+     "cx": 560
+    },
+    {
+     "name": "adult_woman",
+     "height": 600,
+     "cx": 1320
+    }
+   ],
+   "srt": "이 글은 오후 4시까지의 수급으로 분석했습니다.",
+   "badge": null,
+   "audio": "/workspace/work/content-automation-engine/content/2026-12-04-02/video/tts/beat_25.wav",
+   "dur": 4.07,
+   "start": 181.88,
+   "end": 185.95
+  }
+ ]
+}
