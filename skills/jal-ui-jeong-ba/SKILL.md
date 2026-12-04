@@ -405,6 +405,8 @@ python3 build_v2.py assemble ../../papercraft-v2-24fps/bridges/ko   # 표지·�
 - 브리지 5개는 **회차마다 다시 만들 필요가 없다.** 정거장 시각(`timeline.js` `stations[].start`)이나
   표지 문구(`signs.py` `WORDS`)를 바꿀 때만 다시 돌린다. 표지·사이렌이 없는 `end`는 마스터 클립을 그대로 써도 된다.
 - 이미 만들어 둔 브리지는 회차 폴더에 복사해 두고, 새 회차는 복사본을 쓴다(마스터는 건드리지 않는다).
+- `build_v2.py endcard`·`assemble`에 브리지 폴더를 넘기지 않으면 `bridges_signed/{lang}`(옛 경로)이 없을 때
+  `papercraft-v2-24fps/bridges/{lang}`를 자동으로 찾는다. 그래도 경로를 명시하는 쪽이 안전하다.
 
 | 요소 | 규칙 |
 | :--- | :--- |

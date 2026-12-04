@@ -471,9 +471,15 @@ def build_signed(lang: str = "ko"):
 
 
 def _resolve_bridge_dir(arg=None):
-    """`bridges_signed/ko`처럼 상대 경로를 cwd·hybrid_v2·자산 루트에서 차례로 찾는다."""
+    """`bridges/ko`처럼 상대 경로를 cwd·hybrid_v2·자산 루트에서 차례로 찾는다.
+
+    인자를 안 주면 예전 `bridges_signed/{lang}` → 새 기본 마스터 `papercraft-v2-24fps/bridges/{lang}`
+    순으로 찾는다(2026-12-04 기본 마스터 교체).
+    """
     if arg is None:
-        arg = Path("bridges_signed") / CARD_LANG
+        legacy = Path("bridges_signed") / CARD_LANG
+        v2 = PKG.parent / "papercraft-v2-24fps" / "bridges" / CARD_LANG
+        arg = legacy if (legacy / "bridge_op.mp4").exists() else v2
     p = Path(arg)
     cands = [p] if p.is_absolute() else [p, HERE / p, PKG / p]
     for c in cands:

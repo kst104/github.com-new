@@ -7,6 +7,8 @@ build_v2.py · signs.py · tools/make_siren.py가 함께 쓴다.
 
 - 자산 루트(PKG)  = 이 파일의 부모의 부모 = `<repo>/assets/papercraft-day24`
 - 무자막 원본     = `PKG/frames/film/f%05d.jpg`(있으면 우선) 또는 `PKG/film/film_nosub_1280x720_12fps.mp4`
+                    ※ 2026-12-04 정리 이후 저장소에는 없다. 기본 마스터는 `assets/papercraft-v2-24fps/master/`이고
+                      브리지는 그 폴더의 `signs_v2.py`가 만든다. 아래 두 경로는 다시 렌더한 로컬 작업에서만 쓴다.
 - ffmpeg          = 환경변수 `FFMPEG` → PATH → 흔한 설치 경로
 - 폰트            = 환경변수 `PAPERCRAFT_FONT` → Noto Sans CJK 계열 → 시스템 기본 한글 폰트
 - 엔진            = 환경변수 `PAPERCRAFT_ENGINE` → 저장소 루트(engine/ 패키지가 있는 곳)
@@ -108,7 +110,11 @@ def film_input(start_sec: float, dur: float) -> list[str]:
         return ["-framerate", "12", "-start_number", str(int(round(start_sec * 12))),
                 "-i", str(FILM_DIR / "f%05d.jpg")]
     if not FILM_MP4.exists():
-        raise SystemExit(f"무자막 원본이 없습니다: {FILM_DIR} 도 {FILM_MP4} 도 없음")
+        raise SystemExit(
+            f"무자막 12fps 원본이 없습니다: {FILM_DIR} 도 {FILM_MP4} 도 없음\n"
+            "  2026-12-04부터 기본 브리지는 24fps 마스터에서 뽑습니다. "
+            "`assets/papercraft-v2-24fps`에서 `python3 signs_v2.py ko|en|ja`를 쓰세요."
+        )
     # JPG 시퀀스의 start_number(= round(start*12))와 정확히 같은 프레임에서 시작해야 한다.
     # 60.60 → 60.583(프레임 727)처럼 12fps 경계로 내림해 잘라야 1프레임씩 어긋나지 않는다.
     start = round(start_sec * 12) / 12
