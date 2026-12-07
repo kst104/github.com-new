@@ -1,0 +1,21 @@
+📈 12/7 『올.주.선.이』 14회차 블로그 2편 — 티스토리 공개 발행 완료, 네이버는 자동 로그인이 영수증 캡차로 막혀 붙여넣기 세트를 올립니다.
+
+① 코스피는 0.34% 빠졌는데, 왜 보안주 14개는 상한가까지 갔을까요?
+· 티스토리: https://kst104.tistory.com/5
+· 서식 복사(HTML): https://raw.githubusercontent.com/kst104/github.com-new/07bb771780d19ede45478e5a19db182e72abbb53/content/naver-1207/a.html
+· 본문 텍스트: 첨부 body-market-1207.txt
+· 태그(10): 코스피, 코스피시황, 보안주, LG에너지솔루션, 삼성에스디에스, 엑스게이트, 상한가, 올주선이, 주식투자, 2027
+· 삽화: https://raw.githubusercontent.com/kst104/github.com-new/07bb771780d19ede45478e5a19db182e72abbb53/content/naver-1207/illus-market-1207.png
+· 캡처: https://raw.githubusercontent.com/kst104/github.com-new/07bb771780d19ede45478e5a19db182e72abbb53/content/naver-1207/cap2.png (15:19 반도체 누적 수급 -7,076.9억)
+
+② 외국인은 장 막판 선물을 팔고 콜·풋을 함께 샀다, 내일 10시 전후 무엇을 준비한 걸까요?
+· 티스토리: https://kst104.tistory.com/6
+· 서식 복사(HTML): https://raw.githubusercontent.com/kst104/github.com-new/07bb771780d19ede45478e5a19db182e72abbb53/content/naver-1207/b.html
+· 본문 텍스트: 첨부 body-flow-1207.txt
+· 태그(10): 코스피200선물, 외국인선물, 콜옵션, 풋옵션, 양매수, 베이시스, 미결제약정, 올주선이, 선물옵션, 2027
+· 삽화: https://raw.githubusercontent.com/kst104/github.com-new/07bb771780d19ede45478e5a19db182e72abbb53/content/naver-1207/illus-flow-1207.png
+· 캡처: cap1.png(15:41 외국인 선물·옵션 포지션) · cap3.png(선물 5분봉 FVG 808.95/803.55)
+
+공통: 카테고리 `오늘을 이해하고 내일을 읽는다`(네이버 categoryNo 12), 전체공개, 저자 겅태(의학과 경제학에 관심많은), 상단 1,000명 무료 공지, 하단 `💡 오늘의 프롬프트` 빨간 테두리(#ff0010), 크리에이터샵 링크, 마지막 문구 "이 글은 오후 4시까지의 수급으로 분석했습니다." · 누적 적중률 표 없음.
+
+🎬 쇼츠: https://youtube.com/shorts/DF1fpAsrBGA — 1:01 · 1080×1920 · 전체공개 · 첫 댓글(블로그 링크) @oljusuni 고정 완료
