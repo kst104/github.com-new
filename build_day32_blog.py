@@ -52,7 +52,10 @@ def author_box(extra=""):
 
 
 def table(headers, rows):
-    head = "".join(f"<th {TH}>{h}</th>" for h in headers)
+    # 머리글도 <td> + 굵게/배경으로 둔다 — 티스토리·네이버 편집기 붙여넣기에서 <th>가 표 밖으로 빠지는 문제 회피
+    TH_TD = ("style='border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 14px; background: #f1f5f9; "
+             "font-weight: bold; color: #1e293b;'")
+    head = "".join(f"<td {TH_TD}>{h}</td>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td {TD}>{c}</td>" for c in r) + "</tr>" for r in rows)
     return ("<table style='border-collapse: collapse; width: 100%; margin: 16px 0 20px 0;'>"
             f"<tr>{head}</tr>{body}</table>")
